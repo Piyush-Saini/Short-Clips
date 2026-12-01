@@ -1,0 +1,23 @@
+{
+  "name": "spot-the-fake",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Spot the Fake — a reusable Remotion series for Mankind InfoSec awareness",
+  "scripts": {
+    "studio": "remotion studio",
+    "render:ep1": "remotion render src/index.ts SpotTheFake-ep1 out/spot-the-fake-ep1.mp4",
+    "stills": "node tools/stills.mjs",
+    "sfx": "python3 tools/make_sfx.py"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.548",
+    "@remotion/fonts": "^4.0.548",
+    "@remotion/google-fonts": "^4.0.548",
+    "@remotion/media-utils": "^4.0.548",
+    "@types/react": "^19.3.3",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "remotion": "^4.0.548",
+    "typescript": "^7.0.2"
+  }
+}

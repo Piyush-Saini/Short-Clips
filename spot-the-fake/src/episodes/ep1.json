@@ -1,0 +1,71 @@
+{
+  "id": "ep1",
+  "series": "Spot the Fake",
+  "title": "Bunty ka Monday",
+  "audio": "bunty-ep1.mp3",
+  "watermark": "TRAINING EXAMPLE — Mankind InfoSec Awareness",
+
+  "hero": {
+    "name": "Rohit",
+    "look": { "gender": "male", "skin": "#C68B62", "hair": "#1E1A1A", "outfit": "#7FB7E6", "outfitAccent": "#5B97CC", "hairStyle": "short" }
+  },
+  "time": "9:58 AM, MON",
+
+  "lines": {
+    "coldOpen": "Har subah, koi aapke ek click ka intezaar kar raha hai.",
+    "buntyAttack": "Chal Monday hai… aaj koi na koi toh phasega.",
+    "buntyTempt": "Haan… haan… click kar… click kar!",
+    "countdown": "Aap Rohit ki jagah hote… kaunsa fake hai? A ya B?",
+    "nightmareCaption": "Agar click kar deta toh…",
+    "buntyNightmare": "PASSWORD MIL GAYA!",
+    "rewind": "Rewind. Is baar dhyaan se.",
+    "buntyFinal": "Ye Mankind wale bahut smart ho gaye hain…"
+  },
+
+  "emails": [
+    {
+      "badge": "A",
+      "fake": true,
+      "from": "IT Support <it-support@mankindpharrna.com>",
+      "subject": "URGENT: Your Pasword Expires in 2 Hours!!",
+      "greeting": "Dear User,",
+      "body": "Your Mankind account password will expire in 2 hours. Click below to keep your account active or it will be permanently blocked.",
+      "button": "Verify Now",
+      "hiddenLink": "bit.ly/mk-verify-acc",
+      "signoff": "IT Team"
+    },
+    {
+      "badge": "B",
+      "fake": false,
+      "from": "IT Helpdesk <helpdesk@mankindpharma.com>",
+      "subject": "Reminder: Password change due in 7 days",
+      "greeting": "Hi Rohit,",
+      "body": "Your password is due for its routine change in 7 days. Please change it from your laptop (Ctrl + Alt + Del → Change password) or the IT portal you normally use. We will never ask for your password over email.",
+      "signoff": "Regards, IT Helpdesk"
+    }
+  ],
+
+  "clues": [
+    { "fields": ["from"], "match": ["pharrna"], "label": "rn ≠ m", "magnify": "pharrna", "bunty": "Arre address kaun check karta hai?!", "expression": "nervous" },
+    { "fields": ["body"], "match": ["2 hours", "permanently blocked"], "label": "Dar + jaldi", "bunty": "", "expression": "bitingNails" },
+    { "fields": ["button"], "match": [], "label": "Link kahin aur le jaata hai", "hover": true, "bunty": "Hover mat kar, hover mat kar!", "expression": "nervous" },
+    { "fields": ["greeting", "subject"], "match": ["Dear User", "Pasword"], "label": "Generic + spelling mistake", "bunty": "Spelling bhi?! Yaar…", "expression": "facepalm" }
+  ],
+
+  "nightmare": {
+    "loginTitle": "Mankind Account Login",
+    "loginUrl": "mankindpharrna-login.com/verify",
+    "username": "rohit@mankindpharma.com",
+    "outboxTo": "All Employees",
+    "folders": ["Sales Data", "HR", "Finance"],
+    "phone": "Boss calling…"
+  },
+
+  "report": { "to": "InfoSec@mankindpharma.com", "toast": "Reported" },
+
+  "endCard": {
+    "line1": "Kuch ajeeb lage? Click mat karo. Report karo.",
+    "email": "InfoSec@mankindpharma.com",
+    "teaser": "Bunty agle hafte wapas aayega… naye trick ke saath."
+  }
+}
