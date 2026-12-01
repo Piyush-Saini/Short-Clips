@@ -128,44 +128,49 @@ export const clinic = (ctx: Ctx, t: number) => {
 // ---------------------------------------------------------------- characters
 export type DocState = { expr: "neutral" | "impatient" | "pleased"; watch: number; chair: number; nod: number; talk: number; t: number };
 /** Dr. Mehta, seated on a stool beside the chair; head centre ~ (170, 745) in half coords */
-export const doctor = (ctx: Ctx, d: DocState) => {
-  const hx = 170, hy = 745, sk = C.skinDoc;
+export type DocLook = { scrubs: string; scrubsDark: string; skin: string; skinDark: string; cap?: string; grey?: boolean };
+export const MEHTA: DocLook = { scrubs: C.scrubs, scrubsDark: C.scrubsDark, skin: C.skinDoc, skinDark: C.skinDocDark, grey: true };
+export const KAPOOR: DocLook = { scrubs: "#2F6B4F", scrubsDark: "#245540", skin: "#A86E4C", skinDark: "#8C5A3C", cap: "#3E8A66", grey: true };
+export const doctor = (ctx: Ctx, d: DocState, P: DocLook = MEHTA) => {
+  const hx = 170, hy = 745, sk = P.skin;
   // stool
   ctx.fillStyle = "#9AA9AD"; rr(ctx, 150, 960, 14, 110, 6); ctx.fill(); ell(ctx, 157, 1075, 60, 10); ctx.fill();
   ell(ctx, 160, 955, 75, 18); ctx.fillStyle = "#56676C"; ctx.fill();
   // legs (thighs to the right, shins down)
-  limb(ctx, [[150, 935], [255, 945], [262, 1050]], 48, C.scrubsDark);
-  limb(ctx, [[180, 930], [280, 935], [292, 1045]], 46, C.scrubs);
+  limb(ctx, [[150, 935], [255, 945], [262, 1050]], 48, P.scrubsDark);
+  limb(ctx, [[180, 930], [280, 935], [292, 1045]], 46, P.scrubs);
   ctx.fillStyle = "#2E3436"; rr(ctx, 240, 1040, 50, 22, 10); ctx.fill(); rr(ctx, 272, 1036, 52, 22, 10); ctx.fill();
   // torso
-  fillPoly(ctx, [[88, 840], [252, 840], [236, 950], [108, 950]], C.scrubs);
-  fillPoly(ctx, [[88, 840], [118, 840], [126, 950], [108, 950]], C.scrubsDark);
+  fillPoly(ctx, [[88, 840], [252, 840], [236, 950], [108, 950]], P.scrubs);
+  fillPoly(ctx, [[88, 840], [118, 840], [126, 950], [108, 950]], P.scrubsDark);
   fillPoly(ctx, [[146, 838], [194, 838], [170, 885]], sk);                               // V neck
-  ctx.strokeStyle = C.scrubsDark; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(146, 838); ctx.lineTo(170, 885); ctx.lineTo(194, 838); ctx.stroke();
-  rr(ctx, 196, 872, 34, 30, 4); ctx.strokeStyle = C.scrubsDark; ctx.stroke();            // chest pocket
+  ctx.strokeStyle = P.scrubsDark; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(146, 838); ctx.lineTo(170, 885); ctx.lineTo(194, 838); ctx.stroke();
+  rr(ctx, 196, 872, 34, 30, 4); ctx.strokeStyle = P.scrubsDark; ctx.stroke();            // chest pocket
   limb(ctx, [[205, 872], [205, 860]], 4, C.teal);                                         // pen
   // back arm (screen-left): relaxed on the lap, or raised to read the watch
   const w = ease(d.watch);
   const elbowL = [lerp(92, 110, w), lerp(900, 880, w)], handL = [lerp(150, 175, w), lerp(940, 828, w)];
-  limb(ctx, [[98, 852], elbowL, handL], 36, C.scrubsDark);
-  limb(ctx, [elbowL, handL], 28, C.skinDocDark);
+  limb(ctx, [[98, 852], elbowL, handL], 36, P.scrubsDark);
+  limb(ctx, [elbowL, handL], 28, P.skinDark);
   ctx.fillStyle = "#2E3436"; rr(ctx, handL[0] - 22, handL[1] - 12, 22, 22, 4); ctx.fill();     // watch strap
   ctx.fillStyle = C.white; ell(ctx, handL[0] - 11, handL[1] - 1, 8, 8); ctx.fill();
   // front arm (screen-right): resting on the knee
-  limb(ctx, [[242, 852], [262, 915], [300, 935]], 36, C.scrubs);
+  limb(ctx, [[242, 852], [262, 915], [300, 935]], 36, P.scrubs);
   limb(ctx, [[262, 915], [300, 935]], 26, sk); ell(ctx, 306, 936, 14, 12); ctx.fillStyle = sk; ctx.fill();
   // neck + pulled-down mask
-  ctx.fillStyle = C.skinDocDark; rr(ctx, 150, 800, 40, 46, 10); ctx.fill();
+  ctx.fillStyle = P.skinDark; rr(ctx, 150, 800, 40, 46, 10); ctx.fill();
   // head (tilts for the nod and the watch glance)
   const tilt = w * 0.16 + Math.sin(d.nod * Math.PI * 4) * 0.07 * (d.nod > 0 && d.nod < 1 ? 1 : 0) - d.chair * 0.05;
   const look = lerp(1, -0.2, w) + d.chair * 0.6, lookY = w * 4;
   ctx.save(); ctx.translate(hx, hy + 60); ctx.rotate(tilt); ctx.translate(-hx, -(hy + 60));
-  ell(ctx, hx - 58, hy + 6, 12, 18); ctx.fillStyle = C.skinDocDark; ctx.fill();          // ear
+  ell(ctx, hx - 58, hy + 6, 12, 18); ctx.fillStyle = P.skinDark; ctx.fill();          // ear
   ell(ctx, hx, hy, 60, 72); ctx.fillStyle = sk; ctx.fill();
   // hair + temples greying a little (around 40)
   ctx.fillStyle = C.hair; ctx.beginPath(); ctx.ellipse(hx, hy - 30, 64, 48, 0, Math.PI * 1.02, Math.PI * 2.0); ctx.fill();
   fillPoly(ctx, [[hx - 62, hy - 30], [hx - 50, hy - 2], [hx - 44, hy - 30]], C.hair);
   ctx.fillStyle = "#6E6A6A"; fillPoly(ctx, [[hx - 60, hy - 18], [hx - 52, hy - 4], [hx - 50, hy - 20]], "#6E6A6A");
+  if (P.cap) { ctx.fillStyle = P.cap; ctx.beginPath(); ctx.ellipse(hx, hy - 34, 66, 52, 0, Math.PI * 1.0, Math.PI * 2.0); ctx.fill();
+    rr(ctx, hx - 66, hy - 40, 132, 18, 8); ctx.fill(); ctx.fillStyle = "rgba(255,255,255,0.18)"; for (let i = 0; i < 4; i++) { ell(ctx, hx - 36 + i * 24, hy - 62 + (i % 2) * 10, 5, 5); ctx.fill(); } }
   // short beard shadow
   ctx.save(); ctx.globalAlpha = 0.28; ctx.beginPath(); ctx.ellipse(hx + 4, hy + 34, 48, 36, 0, 0, Math.PI); ctx.fillStyle = C.hair; ctx.fill(); ctx.restore();
   // eyes
@@ -177,7 +182,7 @@ export const doctor = (ctx: Ctx, d: DocState) => {
   ctx.beginPath(); ctx.moveTo(ex[0] - 13, hy - 22 - bp * 4); ctx.lineTo(ex[0] + 12, hy - 22 + bf * 8 - bp * 6); ctx.stroke();
   ctx.beginPath(); ctx.moveTo(ex[1] - 12, hy - 22 + bf * 8 - bp * 6); ctx.lineTo(ex[1] + 13, hy - 22 - bp * 4); ctx.stroke();
   // nose
-  ctx.lineWidth = 4; ctx.strokeStyle = C.skinDocDark; ctx.beginPath(); ctx.moveTo(hx + 6, hy + 2); ctx.quadraticCurveTo(hx + 16, hy + 20, hx + 4, hy + 24); ctx.stroke();
+  ctx.lineWidth = 4; ctx.strokeStyle = P.skinDark; ctx.beginPath(); ctx.moveTo(hx + 6, hy + 2); ctx.quadraticCurveTo(hx + 16, hy + 20, hx + 4, hy + 24); ctx.stroke();
   // mouth
   ctx.lineWidth = 5; ctx.strokeStyle = "#5A2E22"; const my = hy + 42;
   if (d.talk > 0.05) { ell(ctx, hx + 4, my, 12, 3 + d.talk * 9); ctx.fillStyle = "#5A2E22"; ctx.fill(); }
@@ -192,41 +197,45 @@ export const doctor = (ctx: Ctx, d: DocState) => {
 
 export type RahulState = { pose: "nervous" | "confident" | "idle"; talk: number; t: number };
 /** Rahul (MR), standing in the foreground; head centre ~ (400, 1160) */
-export const rahul = (ctx: Ctx, r: RahulState) => {
-  const hx = 400, hy = 1160, sk = C.skinRahul, nerv = r.pose === "nervous";
+export type MrLook = { shirt: string; shirtShade: string; tie: string; trousers: string; skin: string; skinDark: string; glasses?: boolean; moustache?: boolean; flatHair?: boolean };
+export const RAHUL: MrLook = { shirt: C.shirt, shirtShade: C.shirtShade, tie: C.tie, trousers: C.trousers, skin: C.skinRahul, skinDark: C.skinRahulDark };
+export const OTHER_MR: MrLook = { shirt: "#F2C94C", shirtShade: "#D9AE2E", tie: "#3A3A8C", trousers: "#5A4636", skin: "#B57A52", skinDark: "#98623F", glasses: true, moustache: true, flatHair: true };
+export const rahul = (ctx: Ctx, r: RahulState, P: MrLook = RAHUL) => {
+  const hx = 400, hy = 1160, sk = P.skin, nerv = r.pose === "nervous";
   const jig = nerv ? Math.sin(r.t * 17) : 0, jig2 = nerv ? Math.sin(r.t * 13 + 1) : 0;
   // legs
   limb(ctx, [[372, 1420], [366, 1600], [362, 1770]], 50, "#24314A");
-  limb(ctx, [[428, 1420], [434, 1600], [440, 1770]], 50, C.trousers);
+  limb(ctx, [[428, 1420], [434, 1600], [440, 1770]], 50, P.trousers);
   ctx.fillStyle = "#1C1C1C"; rr(ctx, 320, 1758, 64, 26, 12); ctx.fill(); rr(ctx, 420, 1758, 64, 26, 12); ctx.fill();
   // torso (shirt)
-  fillPoly(ctx, [[318, 1250], [482, 1250], [470, 1430], [330, 1430]], C.shirt);
-  fillPoly(ctx, [[318, 1250], [345, 1250], [352, 1430], [330, 1430]], C.shirtShade);
-  ctx.fillStyle = C.trousers; rr(ctx, 328, 1418, 144, 22, 6); ctx.fill();                 // belt line
+  fillPoly(ctx, [[318, 1250], [482, 1250], [470, 1430], [330, 1430]], P.shirt);
+  fillPoly(ctx, [[318, 1250], [345, 1250], [352, 1430], [330, 1430]], P.shirtShade);
+  ctx.fillStyle = P.trousers; rr(ctx, 328, 1418, 144, 22, 6); ctx.fill();                 // belt line
   // collar + tie
   fillPoly(ctx, [[372, 1240], [400, 1270], [384, 1282], [362, 1252]], C.white); fillPoly(ctx, [[428, 1240], [400, 1270], [416, 1282], [438, 1252]], C.white);
-  fillPoly(ctx, [[392, 1268], [408, 1268], [412, 1284], [388, 1284]], C.tie);
-  fillPoly(ctx, [[389, 1284], [411, 1284], [418, 1390], [400, 1408], [382, 1390]], C.tie);
+  fillPoly(ctx, [[392, 1268], [408, 1268], [412, 1284], [388, 1284]], P.tie);
+  fillPoly(ctx, [[389, 1284], [411, 1284], [418, 1390], [400, 1408], [382, 1390]], P.tie);
   // arms: nervous = fast gestures; confident = one hand on the folder, the other open and calm
   const calm = r.pose === "confident" ? Math.sin(r.t * 2.2) : 0;
   const lHand = nerv ? [300 + jig * 26, 1300 + jig2 * 30] : [330, 1330 + calm * 6];
   const lElb = nerv ? [292, 1350 + jig * 10] : [300, 1360];
-  limb(ctx, [[326, 1262], lElb, lHand], 34, C.shirtShade); ell(ctx, lHand[0], lHand[1], 16, 15); ctx.fillStyle = sk; ctx.fill();
+  limb(ctx, [[326, 1262], lElb, lHand], 34, P.shirtShade); ell(ctx, lHand[0], lHand[1], 16, 15); ctx.fillStyle = sk; ctx.fill();
   // folder (visual aid) held against the chest by the right arm
   const fy = nerv ? 1320 + jig2 * 10 : 1322, fr = nerv ? jig * 0.08 : -0.04;
   ctx.save(); ctx.translate(436, fy); ctx.rotate(fr); rr(ctx, -46, -56, 92, 120, 8); ctx.fillStyle = C.folder; ctx.fill();
   rr(ctx, -34, -40, 68, 30, 4); ctx.fillStyle = "#E6F4F4"; ctx.fill(); ctx.restore();
   const rHand = nerv ? [470 + jig2 * 20, 1300 + jig * 26] : [452, 1318];
-  limb(ctx, [[474, 1262], [500, 1340], rHand], 34, C.shirt); ell(ctx, rHand[0], rHand[1], 16, 15); ctx.fillStyle = sk; ctx.fill();
+  limb(ctx, [[474, 1262], [500, 1340], rHand], 34, P.shirt); ell(ctx, rHand[0], rHand[1], 16, 15); ctx.fillStyle = sk; ctx.fill();
   // neck + head
-  ctx.fillStyle = C.skinRahulDark; rr(ctx, 382, 1210, 36, 40, 10); ctx.fill();
+  ctx.fillStyle = P.skinDark; rr(ctx, 382, 1210, 36, 40, 10); ctx.fill();
   const bob = nerv ? Math.sin(r.t * 9) * 3 : Math.sin(r.t * 1.6) * 1.5;
   ctx.save(); ctx.translate(0, bob);
-  ell(ctx, hx + 52, hy + 6, 11, 17); ctx.fillStyle = C.skinRahulDark; ctx.fill();
+  ell(ctx, hx + 52, hy + 6, 11, 17); ctx.fillStyle = P.skinDark; ctx.fill();
   ell(ctx, hx, hy, 54, 66); ctx.fillStyle = sk; ctx.fill();
   // styled hair (a quiff)
   ctx.fillStyle = C.hair; ctx.beginPath(); ctx.ellipse(hx + 2, hy - 30, 58, 42, 0, Math.PI * 1.0, Math.PI * 2.0); ctx.fill();
-  fillPoly(ctx, [[hx - 50, hy - 36], [hx - 30, hy - 78], [hx + 20, hy - 84], [hx + 54, hy - 52], [hx + 56, hy - 28]], C.hair);
+  if (P.flatHair) fillPoly(ctx, [[hx - 56, hy - 30], [hx - 40, hy - 66], [hx + 30, hy - 72], [hx + 58, hy - 40], [hx + 58, hy - 24], [hx - 10, hy - 46]], C.hair);
+  else fillPoly(ctx, [[hx - 50, hy - 36], [hx - 30, hy - 78], [hx + 20, hy - 84], [hx + 54, hy - 52], [hx + 56, hy - 28]], C.hair);
   fillPoly(ctx, [[hx + 56, hy - 30], [hx + 52, hy - 2], [hx + 46, hy - 28]], C.hair);
   // eyes look up-left at the doctor
   const ex = [hx - 24, hx + 16];
@@ -236,7 +245,9 @@ export const rahul = (ctx: Ctx, r: RahulState) => {
     ctx.beginPath(); ctx.moveTo(ex[0] - 12, hy - 18); ctx.lineTo(ex[0] + 10, hy - 26); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(ex[1] - 10, hy - 26); ctx.lineTo(ex[1] + 12, hy - 18); ctx.stroke();
   } else { ctx.beginPath(); ctx.moveTo(ex[0] - 12, hy - 22); ctx.lineTo(ex[0] + 11, hy - 23); ctx.stroke(); ctx.beginPath(); ctx.moveTo(ex[1] - 11, hy - 23); ctx.lineTo(ex[1] + 12, hy - 22); ctx.stroke(); }
-  ctx.lineWidth = 4; ctx.strokeStyle = C.skinRahulDark; ctx.beginPath(); ctx.moveTo(hx - 6, hy + 2); ctx.quadraticCurveTo(hx - 16, hy + 20, hx - 2, hy + 22); ctx.stroke();
+  ctx.lineWidth = 4; ctx.strokeStyle = P.skinDark; ctx.beginPath(); ctx.moveTo(hx - 6, hy + 2); ctx.quadraticCurveTo(hx - 16, hy + 20, hx - 2, hy + 22); ctx.stroke();
+  if (P.glasses) { ctx.strokeStyle = "#222"; ctx.lineWidth = 4; for (const x of ex) { rr(ctx, x - 16, hy - 15, 32, 26, 8); ctx.stroke(); } ctx.beginPath(); ctx.moveTo(ex[0] + 16, hy - 4); ctx.lineTo(ex[1] - 16, hy - 4); ctx.stroke(); }
+  if (P.moustache) { ctx.fillStyle = C.hair; ctx.beginPath(); ctx.ellipse(hx - 4, hy + 28, 20, 6, 0, Math.PI, Math.PI * 2); ctx.fill(); }
   const my = hy + 38;
   if (r.talk > 0.05) { ell(ctx, hx - 4, my, 11, 3 + r.talk * 8); ctx.fillStyle = "#5A2E22"; ctx.fill(); }
   else { ctx.lineWidth = 5; ctx.strokeStyle = "#5A2E22"; ctx.beginPath(); ctx.moveTo(hx - 18, my - 2); ctx.quadraticCurveTo(hx - 4, my + (r.pose === "confident" ? 10 : 4), hx + 10, my - 2); ctx.stroke(); }

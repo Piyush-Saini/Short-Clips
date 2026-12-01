@@ -4,3 +4,4 @@ dist/
 out/*
 !out/roots-wrong-vs-right.mp4
 .tmp/
+!out/roots-seven-visits.mp4
