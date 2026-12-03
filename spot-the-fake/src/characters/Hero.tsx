@@ -3,7 +3,9 @@
 // Rohit in episode 1 and, say, an HR colleague in episode 2.
 import React from "react";
 
-export type HeroExpression = "sleepy" | "neutral" | "focused" | "smirk" | "horrified" | "satisfied";
+export type HeroExpression = "sleepy" | "neutral" | "focused" | "smirk" | "horrified" | "satisfied" | "frustrated" | "working" | "realising" | "smiling";
+/** chai = holding a cup (Ep1); desk = hands on the keyboard; up = both hands up; finger = one finger raised */
+export type HeroArms = "chai" | "desk" | "up" | "finger";
 export type HeroLook = {
   gender: "male" | "female";
   skin: string; hair: string; outfit: string; outfitAccent: string;
@@ -20,7 +22,9 @@ const shade = (hex: string, k: number) => {
  * viewBox 0 0 400 520 — head centre (200, 205), shoulders at y ~335.
  * t = seconds (drives blinks, yawns, idle sway); sip 0..1 lifts the chai cup to the mouth.
  */
-export const Hero: React.FC<{ look: HeroLook; expression: HeroExpression; t: number; sip?: number; chai?: boolean; lean?: number }> = ({ look, expression: e, t, sip = 0, chai = true, lean = 0 }) => {
+export const Hero: React.FC<{ look: HeroLook; expression: HeroExpression; t: number; sip?: number; chai?: boolean; lean?: number; arms?: HeroArms }> = ({ look, expression: e, t, sip = 0, chai: chaiProp, lean = 0, arms: armsProp }) => {
+  const arms: HeroArms = armsProp ?? (e === "frustrated" ? "up" : e === "realising" ? "finger" : chaiProp === false || e === "working" || e === "smiling" ? "desk" : "chai");
+  const chai = arms === "chai";
   const skinD = shade(look.skin, 0.82), fem = look.gender === "female";
   const sway = Math.sin(t * 1.3) * 2, blink = (t * 0.7) % 3.1 < 0.09;
   const yawn = e === "sleepy" ? Math.max(0, Math.sin(((t % 3.2) / 3.2) * Math.PI)) : 0;
@@ -33,13 +37,16 @@ export const Hero: React.FC<{ look: HeroLook; expression: HeroExpression; t: num
       case "focused": return ex.map((x) => <g key={x}><ellipse cx={x} cy={eyeY} rx={15} ry={7} fill="#fff" /><circle cx={x + 3} cy={eyeY} r={6} fill="#2A1D17" /><path d={`M${x - 17} ${eyeY - 7} h34`} stroke={skinD} strokeWidth={6} strokeLinecap="round" /></g>);
       case "smirk": return ex.map((x, i) => <g key={x}><ellipse cx={x} cy={eyeY} rx={14} ry={i ? 11 : 8} fill="#fff" /><circle cx={x + 3} cy={eyeY + 1} r={6} fill="#2A1D17" /></g>);
       case "horrified": return ex.map((x) => <g key={x}><ellipse cx={x} cy={eyeY} rx={18} ry={20} fill="#fff" stroke="#2A1D17" strokeWidth={2} /><circle cx={x} cy={eyeY} r={4.5} fill="#2A1D17" /></g>);
-      case "satisfied": return ex.map((x) => <path key={x} d={`M${x - 15} ${eyeY + 4} q15 -14 30 0`} stroke="#2A1D17" strokeWidth={5} fill="none" strokeLinecap="round" />);
+      case "satisfied": case "smiling": return ex.map((x) => <path key={x} d={`M${x - 15} ${eyeY + 4} q15 -14 30 0`} stroke="#2A1D17" strokeWidth={5} fill="none" strokeLinecap="round" />);
+      case "frustrated": return ex.map((x, i) => <path key={x} d={i ? `M${x - 12} ${eyeY - 8} l20 8 l-20 8` : `M${x + 12} ${eyeY - 8} l-20 8 l20 8`} stroke="#2A1D17" strokeWidth={5} fill="none" strokeLinecap="round" strokeLinejoin="round" />);
+      case "working": return ex.map((x) => <g key={x}><ellipse cx={x} cy={eyeY + 2} rx={14} ry={10} fill="#fff" /><circle cx={x + 2} cy={eyeY + 5} r={6.5} fill="#2A1D17" /></g>);
+      case "realising": return ex.map((x) => <g key={x}><ellipse cx={x} cy={eyeY - 2} rx={17} ry={19} fill="#fff" /><circle cx={x - 3} cy={eyeY - 8} r={8} fill="#2A1D17" /><circle cx={x - 1} cy={eyeY - 11} r={2.6} fill="#fff" /></g>);
       default: return ex.map((x) => <g key={x}><ellipse cx={x} cy={eyeY} rx={14} ry={13} fill="#fff" /><circle cx={x + 2} cy={eyeY + 1} r={7} fill="#2A1D17" /><circle cx={x + 4} cy={eyeY - 2} r={2.2} fill="#fff" /></g>);
     }
   })();
   // brows
   const brow = (x: number, dy: number, tilt: number) => <path key={x} d={`M${x - 18} ${eyeY - 26 + dy - tilt} L${x + 18} ${eyeY - 26 + dy + tilt}`} stroke={look.hair} strokeWidth={7} strokeLinecap="round" />;
-  const brows = e === "focused" ? [brow(165, 4, 4), brow(235, 4, -4)] : e === "horrified" ? [brow(165, -10, -3), brow(235, -10, 3)]
+  const brows = e === "focused" || e === "frustrated" ? [brow(165, 4, 5), brow(235, 4, -5)] : e === "horrified" || e === "realising" ? [brow(165, -10, -3), brow(235, -10, 3)]
     : e === "smirk" ? [brow(165, 2, 0), brow(235, -8, -3)] : e === "sleepy" ? [brow(165, 2, -2), brow(235, 2, 2)] : [brow(165, 0, 0), brow(235, 0, 0)];
   // mouth
   const my = 262;
@@ -50,7 +57,10 @@ export const Hero: React.FC<{ look: HeroLook; expression: HeroExpression; t: num
       case "focused": return <path d={`M186 ${my} h28`} stroke="#5A2320" strokeWidth={5} strokeLinecap="round" />;
       case "smirk": return <path d={`M182 ${my + 2} q22 6 38 -12`} stroke="#5A2320" strokeWidth={5} fill="none" strokeLinecap="round" />;
       case "horrified": return <path d={`M180 ${my + 14} q8 -26 20 -24 q12 -2 20 24 q-20 8 -40 0z`} fill="#5A2320" />;
-      case "satisfied": return <path d={`M178 ${my - 4} q22 24 44 0`} stroke="#5A2320" strokeWidth={5} fill="#fff" strokeLinecap="round" />;
+      case "satisfied": case "smiling": return <path d={`M178 ${my - 4} q22 24 44 0`} stroke="#5A2320" strokeWidth={5} fill="#fff" strokeLinecap="round" />;
+      case "frustrated": return <path d={`M180 ${my + 6} q10 -12 20 0 q10 12 20 0`} stroke="#5A2320" strokeWidth={6} fill="none" strokeLinecap="round" />;
+      case "working": return <path d={`M188 ${my} q12 4 24 0`} stroke="#5A2320" strokeWidth={5} fill="none" strokeLinecap="round" />;
+      case "realising": return <ellipse cx={200} cy={my + 2} rx={10} ry={12} fill="#5A2320" />;
       default: return <path d={`M184 ${my} q16 10 32 0`} stroke="#5A2320" strokeWidth={5} fill="none" strokeLinecap="round" />;
     }
   })();
@@ -90,10 +100,18 @@ export const Hero: React.FC<{ look: HeroLook; expression: HeroExpression; t: num
       {look.glasses && <g fill="none" stroke="#1F2937" strokeWidth={5}><rect x={142} y={186} width={46} height={36} rx={12} /><rect x={212} y={186} width={46} height={36} rx={12} /><path d="M188 202 h24" /></g>}
       <path d="M200 214 q10 22 -4 28" stroke={skinD} strokeWidth={5} fill="none" strokeLinecap="round" />
       {mouth}
-      {(e === "satisfied" || e === "smirk") && <><ellipse cx={142} cy={250} rx={16} ry={8} fill="#F08C7A" opacity={0.35} /><ellipse cx={258} cy={250} rx={16} ry={8} fill="#F08C7A" opacity={0.35} /></>}
-      {/* left arm resting, right arm holding the chai */}
+      {(e === "satisfied" || e === "smirk" || e === "smiling") && <><ellipse cx={142} cy={250} rx={16} ry={8} fill="#F08C7A" opacity={0.35} /><ellipse cx={258} cy={250} rx={16} ry={8} fill="#F08C7A" opacity={0.35} /></>}
+      {/* arms: resting + chai (Ep1), on the keyboard, both up, or one finger raised */}
+      {arms === "chai" && <>
       <path d="M96 380 Q70 450 120 500" stroke={look.outfit} strokeWidth={46} fill="none" strokeLinecap="round" />
-      <path d={`M300 360 Q${lerp(352, 330, sip)} ${lerp(420, 360, sip)} ${cupX + 8} ${cupY + 26}`} stroke={look.outfit} strokeWidth={42} fill="none" strokeLinecap="round" />
+      <path d={`M300 360 Q${lerp(352, 330, sip)} ${lerp(420, 360, sip)} ${cupX + 8} ${cupY + 26}`} stroke={look.outfit} strokeWidth={42} fill="none" strokeLinecap="round" /></>}
+      {arms === "desk" && [0, 1].map((i) => { const tap = Math.sin(t * 14 + i * 2) * 5; const sx = i ? 300 : 100, hx = i ? 250 : 150;
+        return <g key={i}><path d={`M${sx} 370 Q${i ? 340 : 60} 470 ${hx} ${505 + tap}`} stroke={look.outfit} strokeWidth={44} fill="none" strokeLinecap="round" /><ellipse cx={hx} cy={510 + tap} rx={20} ry={15} fill={look.skin} /></g>; })}
+      {arms === "up" && [0, 1].map((i) => { const w = Math.sin(t * 9 + i) * 10; const sx = i ? 300 : 100, hx = i ? 350 + w : 50 - w;
+        return <g key={i}><path d={`M${sx} 360 Q${i ? 370 : 30} 330 ${hx} ${200 + w}`} stroke={look.outfit} strokeWidth={42} fill="none" strokeLinecap="round" /><circle cx={hx} cy={185 + w} r={24} fill={look.skin} />
+          {[0, 1, 2, 3].map((f) => <rect key={f} x={hx - 18 + f * 10} y={150 + w} width={9} height={26} rx={4.5} fill={look.skin} />)}</g>; })}
+      {arms === "finger" && <><path d="M100 370 Q60 470 150 505" stroke={look.outfit} strokeWidth={44} fill="none" strokeLinecap="round" /><ellipse cx={150} cy={510} rx={20} ry={15} fill={look.skin} />
+        <path d="M300 360 Q360 330 330 250" stroke={look.outfit} strokeWidth={42} fill="none" strokeLinecap="round" /><circle cx={330} cy={236} r={22} fill={look.skin} /><rect x={322} y={168} width={14} height={54} rx={7} fill={look.skin} /></>}
       {chai && <g transform={`translate(${cupX} ${cupY}) rotate(${sip * -18})`}>
         <path d="M-28 -34 L28 -34 L22 30 Q0 38 -22 30Z" fill="#fff" stroke="#D6D3D1" strokeWidth={3} />
         <path d="M-26 -30 L26 -30 L25 -18 L-25 -18Z" fill="#B8742F" />
@@ -101,7 +119,7 @@ export const Hero: React.FC<{ look: HeroLook; expression: HeroExpression; t: num
         <rect x={-26} y={-6} width={52} height={14} fill="#F59E0B" opacity={0.85} />
         {sip < 0.3 && [0, 1, 2].map((i) => <path key={i} d={`M${-12 + i * 12} -44 q-8 -14 0 -26 q8 -12 0 -24`} stroke="#fff" strokeWidth={4} fill="none" opacity={0.5 + 0.3 * Math.sin(t * 3 + i)} transform={`translate(0 ${-((t * 18 + i * 9) % 12)})`} />)}
       </g>}
-      <ellipse cx={cupX - 6} cy={cupY + 24} rx={18} ry={16} fill={look.skin} />
+      {chai && <ellipse cx={cupX - 6} cy={cupY + 24} rx={18} ry={16} fill={look.skin} />}
     </g>
   );
 };

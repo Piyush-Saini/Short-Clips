@@ -229,23 +229,30 @@ export const Chai: React.FC<{ t: number }> = ({ t }) => {
   return <AbsoluteFill><SetView><Office t={t} look={ep.hero.look} expression="satisfied" time={ep.time} sip={sip} /></SetView></AbsoluteFill>;
 };
 
-// ---------------------------------------------------------------- 10 END CARD
-export const EndCard: React.FC<{ t: number }> = ({ t }) => {
-  const { ep, T } = useEpisode(), s = t - T.endCard, k = spring(s, 8, 5.5);
+// ---------------------------------------------------------------- 10 END CARD (shared by every episode)
+/** lines: the smaller lines above the address (any number); email: the largest line; times in seconds */
+export const EndCardView: React.FC<{ t: number; start: number; lines: string[]; email: string; teaser: string; linesAt: number; emailAt: number; buntyAt: number }> =
+  ({ t, start, lines, email, teaser, linesAt, emailAt, buntyAt }) => {
+  const s = t - start, k = spring(s, 8, 5.5);
   return <AbsoluteFill style={{ background: `radial-gradient(circle at 50% 38%, #12305A 0%, ${COL.navy} 62%)`, fontFamily: FONT, color: "#fff", alignItems: "center" }}>
     {Array.from({ length: 30 }, (_, i) => <div key={i} style={{ position: "absolute", left: rand(i) * 1080, top: ((rand(i + 50) * 1920 - t * (30 + rand(i + 9) * 40)) % 1920 + 1920) % 1920, width: 6, height: 6, borderRadius: 3, background: i % 2 ? COL.cyan : COL.neon, opacity: 0.35 }} />)}
-    <div style={{ marginTop: 300, transform: `scale(${k})` }}>
+    <div style={{ marginTop: lines.length > 1 ? 220 : 300, transform: `scale(${k})` }}>
       <svg width={360} height={420} viewBox="0 0 120 140" style={{ filter: `drop-shadow(0 0 ${30 + 10 * Math.sin(t * 3)}px ${COL.cyan})` }}>
         <path d="M60 6 L110 24 L110 64 Q110 112 60 134 Q10 112 10 64 L10 24Z" fill={COL.cyan} /><path d="M60 18 L98 32 L98 64 Q98 102 60 120 Q22 102 22 64 L22 32Z" fill={COL.navy} />
         <path d="M40 68 L55 83 L82 52" fill="none" stroke={COL.cyan} strokeWidth={10} strokeLinecap="round" strokeLinejoin="round" /></svg>
     </div>
-    <div style={{ width: 960, textAlign: "center", fontWeight: 700, fontSize: 56, lineHeight: 1.3, marginTop: 50, opacity: clamp((t - T.endLine1) * 3), transform: `translateY(${(1 - clamp((t - T.endLine1) * 3)) * 30}px)` }}>{ep.endCard.line1}</div>
-    <div style={{ width: 1040, textAlign: "center", fontWeight: 800, fontSize: 62, color: COL.cyan, whiteSpace: "nowrap", marginTop: 50, transform: `scale(${spring(t - T.endEmail, 10, 6)})`, textShadow: `0 0 24px ${COL.cyan}88` }}>{ep.endCard.email}</div>
+    {lines.map((l, i) => { const a = clamp((t - linesAt - i * 0.5) * 3);
+      return <div key={i} style={{ width: 960, textAlign: "center", fontWeight: 700, fontSize: 56, lineHeight: 1.3, marginTop: i ? 26 : 50, opacity: a, transform: `translateY(${(1 - a) * 30}px)` }}>{l}</div>; })}
+    <div style={{ width: 1040, textAlign: "center", fontWeight: 800, fontSize: 62, color: COL.cyan, whiteSpace: "nowrap", marginTop: 50, transform: `scale(${spring(t - emailAt, 10, 6)})`, textShadow: `0 0 24px ${COL.cyan}88` }}>{email}</div>
     {/* grumpy Bunty peeking from the corner */}
-    <div style={{ position: "absolute", right: -40, bottom: lerp(-420, -150, ease(prog(t, T.endBunty, T.endBunty + 0.6))), width: 420, height: 546, transform: "rotate(-14deg)" }}>
+    <div style={{ position: "absolute", right: -40, bottom: lerp(-420, -150, ease(prog(t, buntyAt, buntyAt + 0.6))), width: 420, height: 546, transform: "rotate(-14deg)" }}>
       <svg viewBox="0 0 400 520" width={420} height={546}><g opacity={0.95}><Bunty expression="grumpy" t={t} /></g></svg></div>
-    <div style={{ position: "absolute", left: 50, bottom: 110, width: 640, fontWeight: 600, fontSize: 42, lineHeight: 1.3, color: "#CBD5E1", opacity: clamp((t - T.endBunty - 0.4) * 3) }}>{ep.endCard.teaser}</div>
+    <div style={{ position: "absolute", left: 50, bottom: 110, width: 640, fontWeight: 600, fontSize: 42, lineHeight: 1.3, color: "#CBD5E1", opacity: clamp((t - buntyAt - 0.4) * 3) }}>{teaser}</div>
   </AbsoluteFill>;
+};
+export const EndCard: React.FC<{ t: number }> = ({ t }) => {
+  const { ep, T } = useEpisode();
+  return <EndCardView t={t} start={T.endCard} lines={[ep.endCard.line1]} email={ep.endCard.email} teaser={ep.endCard.teaser} linesAt={T.endLine1} emailAt={T.endEmail} buntyAt={T.endBunty} />;
 };
 
 export { Hero, Monitors, CursorIcon };

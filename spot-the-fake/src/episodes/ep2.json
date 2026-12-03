@@ -1,0 +1,53 @@
+{
+  "id": "ep2",
+  "series": "Spot the Fake",
+  "title": "Bunty Gate ke Bahar",
+  "audio": "bunty-ep2.mp3",
+  "watermark": "TRAINING EXAMPLE — Mankind InfoSec Awareness",
+
+  "hero": {
+    "name": "Neha",
+    "look": { "gender": "female", "skin": "#C98B62", "hair": "#21160F", "outfit": "#F6A5C0", "outfitAccent": "#D9789B", "hairStyle": "ponytail" }
+  },
+
+  "lines": {
+    "nehaBlocked": "Yaar, ye bhi block?!",
+    "exterior": "Ye block kyun hai? Chalo bahar se dekhte hain.",
+    "flashbackLabel": "PEHLE…",
+    "nowLabel": "AB…",
+    "buntyCatch": "Aaj ka catch toh zabardast hai!",
+    "buntyAngry": "Arre! Khidki kisne band ki?!",
+    "nehaRealise": "Achha… ye block mere liye nahi… Bunty ke liye hai!",
+    "buntyDefeated": "Ye Mankind wale har raasta band kar rahe hain…"
+  },
+
+  "blockedScreen": "This site is blocked",
+  "building": "MANKIND",
+  "windows": ["Personal chat app", "Outside website", "Public AI site"],
+  "folders": ["Sales Data", "Doctor List", "HR File", "Strategy Deck"],
+  "leakCounter": { "label": "Files bahar gayi", "values": [12, 29, 47] },
+
+  "teams": {
+    "title": "MS Teams",
+    "chatWith": "Rahul (Sales)",
+    "messages": ["Q3 numbers bhej do please", "Haan, abhi bhejti hoon"],
+    "file": "Q3_Sales_Report.xlsx",
+    "callTitle": "Call · Rahul",
+    "colleague": "Rahul",
+    "label": "Chat · Call · File → MS Teams"
+  },
+  "copilot": {
+    "title": "Microsoft Copilot",
+    "prompt": "Is report ka summary bana do.",
+    "summary": ["Q3 sales 12% upar", "North zone sabse aage", "Doctor visits 3x badhe"],
+    "label": "AI ki madad → Microsoft Copilot",
+    "small": "Data andar hi rehta hai"
+  },
+  "accessDenied": "ACCESS DENIED",
+
+  "endCard": {
+    "lines": ["Office ka data, office mein hi.", "Kuch ajeeb lage? Report karo."],
+    "email": "InfoSec@mankindpharma.com",
+    "teaser": "Bunty phir aayega… naye trick ke saath."
+  }
+}

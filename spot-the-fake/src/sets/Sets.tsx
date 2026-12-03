@@ -2,7 +2,7 @@
 // <SetView crop="half">. The character sits behind the desk at the centre (head ~ (540, 1020)).
 import React from "react";
 import { COL, FONT, rand } from "../theme";
-import { Hero, type HeroExpression, type HeroLook } from "../characters/Hero";
+import { Hero, type HeroArms, type HeroExpression, type HeroLook } from "../characters/Hero";
 import { Bunty, type BuntyExpression } from "../characters/Bunty";
 
 export const CHAR = { x: 280, y: 754, s: 1.3 };       // bust placement
@@ -33,8 +33,9 @@ export const WallClock: React.FC<{ x: number; y: number; r?: number; label: stri
 };
 
 // ---------------------------------------------------------------- the OFFICE
-export const Office: React.FC<{ t: number; look: HeroLook; expression: HeroExpression; time: string; sip?: number; lean?: number; laptopGlow?: number; hero?: boolean }> =
-  ({ t, look, expression, time, sip = 0, lean = 0, laptopGlow = 0, hero = true }) => (
+export const Office: React.FC<{ t: number; look: HeroLook; expression: HeroExpression; time: string; sip?: number; lean?: number; laptopGlow?: number; hero?: boolean;
+  night?: boolean; clock?: boolean; inWindow?: React.ReactNode; arms?: HeroArms }> =
+  ({ t, look, expression, time, sip = 0, lean = 0, laptopGlow = 0, hero = true, night = false, clock = true, inWindow, arms }) => (
   <g>
     <defs>
       <linearGradient id="ofWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={COL.officeWall2} /><stop offset="1" stopColor={COL.officeWall} /></linearGradient>
@@ -45,22 +46,24 @@ export const Office: React.FC<{ t: number; look: HeroLook; expression: HeroExpre
     <rect width={1080} height={1920} fill="url(#ofWall)" />
     {/* window with sky, sun and city */}
     <rect x={60} y={240} width={430} height={640} rx={14} fill="#fff" />
-    <rect x={80} y={260} width={390} height={600} fill="url(#ofSky)" />
-    <circle cx={170} cy={360} r={56} fill={COL.sun} opacity={0.95} /><circle cx={170} cy={360} r={86} fill={COL.sun} opacity={0.25 + 0.06 * Math.sin(t * 2)} />
+    <rect x={80} y={260} width={390} height={600} fill={night ? "#0B1426" : "url(#ofSky)"} />
+    {night ? <g>{Array.from({ length: 16 }, (_, i) => <circle key={i} cx={95 + rand(i) * 360} cy={280 + rand(i + 20) * 300} r={2 + rand(i + 40) * 2} fill="#fff" opacity={0.5 + 0.4 * Math.sin(t * 2 + i)} />)}<circle cx={380} cy={340} r={36} fill="#F8FAFC" /><circle cx={396} cy={330} r={32} fill="#0B1426" /></g>
+      : <><circle cx={170} cy={360} r={56} fill={COL.sun} opacity={0.95} /><circle cx={170} cy={360} r={86} fill={COL.sun} opacity={0.25 + 0.06 * Math.sin(t * 2)} /></>}
     {[[90, 640, 70, 220], [170, 580, 60, 280], [240, 680, 80, 180], [330, 600, 70, 260], [410, 660, 60, 200]].map(([x, y, w, h], i) =>
       <g key={i}><rect x={x} y={y} width={w} height={h} fill={i % 2 ? "#9DB7D3" : "#B5CAE0"} />{Array.from({ length: 6 }, (_, j) => <rect key={j} x={x + 12 + (j % 2) * 26} y={y + 20 + Math.floor(j / 2) * 44} width={14} height={22} fill="#E8F1FB" />)}</g>)}
+    {inWindow && <g><clipPath id="ofWin"><rect x={80} y={260} width={390} height={600} /></clipPath><g clipPath="url(#ofWin)">{inWindow}</g></g>}
     <rect x={80} y={260} width={390} height={90} fill="#F1F5F9" /><g stroke="#E2E8F0" strokeWidth={4}>{[0, 1, 2, 3].map((i) => <line key={i} x1={80} x2={470} y1={276 + i * 22} y2={276 + i * 22} />)}</g>
     <rect x={271} y={260} width={8} height={600} fill="#fff" /><rect x={80} y={556} width={390} height={8} fill="#fff" />
     {/* sunbeams through the window */}
-    <path d={`M470 300 L1080 ${1100 + Math.sin(t * 0.7) * 20} L1080 1600 L470 860Z`} fill="url(#ofBeam)" opacity={0.55} />
+    {!night && <path d={`M470 300 L1080 ${1100 + Math.sin(t * 0.7) * 20} L1080 1600 L470 860Z`} fill="url(#ofBeam)" opacity={0.55} />}
     {/* whiteboard with sticky notes */}
     <rect x={590} y={620} width={420} height={250} rx={12} fill="#fff" stroke="#CBD5E1" strokeWidth={6} />
     {["#FDE68A", "#BBF7D0", "#BFDBFE", "#FBCFE8"].map((c, i) => <rect key={i} x={616 + i * 96} y={650 + (i % 2) * 30} width={74} height={74} fill={c} transform={`rotate(${(i - 1.5) * 3} ${653 + i * 96} ${687})`} />)}
     <path d="M620 800 q60 -40 120 0 t120 0" stroke="#60A5FA" strokeWidth={6} fill="none" /><path d="M900 820 l40 -50 l20 30" stroke={COL.red} strokeWidth={6} fill="none" />
-    <WallClock x={600} y={390} label={time} t={t} />
+    {clock && <WallClock x={600} y={390} label={time} t={t} />}
     {/* shelf + framed MANKIND poster */}
     <rect x={40} y={960} width={220} height={150} rx={10} fill="#fff" stroke="#CBD5E1" strokeWidth={5} /><text x={150} y={1048} textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize={30} fill="#14878C">MANKIND</text>
-    {hero && <g transform={`translate(${CHAR.x} ${CHAR.y}) scale(${CHAR.s})`}><Hero look={look} expression={expression} t={t} sip={sip} lean={lean} /></g>}
+    {hero && <g transform={`translate(${CHAR.x} ${CHAR.y}) scale(${CHAR.s})`}><Hero look={look} expression={expression} t={t} sip={sip} lean={lean} arms={arms} /></g>}
     {/* desk */}
     <rect x={0} y={DESK_Y - 20} width={1080} height={40} rx={10} fill="#F2D9B6" />
     <rect x={0} y={DESK_Y + 10} width={1080} height={490} fill="url(#ofDesk)" />

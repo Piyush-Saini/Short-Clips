@@ -2,7 +2,8 @@
 // headphones round his neck, a packet of chips never far away. `expression` picks the pose.
 import React from "react";
 
-export type BuntyExpression = "smug" | "typing" | "excited" | "dancing" | "nervous" | "bitingNails" | "facepalm" | "furious" | "grumpy";
+export type BuntyExpression = "smug" | "typing" | "excited" | "dancing" | "nervous" | "bitingNails" | "facepalm" | "furious" | "grumpy"
+  | "giggling" | "shocked" | "angry" | "peeking" | "defeated";
 
 const SKIN = "#B97A52", SKIN_D = "#9A6140", HOOD = "#1F2937", HOOD_D = "#111827", NEON = "#39FF88";
 
@@ -10,9 +11,9 @@ const SKIN = "#B97A52", SKIN_D = "#9A6140", HOOD = "#1F2937", HOOD_D = "#111827"
 export const Bunty: React.FC<{ expression: BuntyExpression; t: number; headphonesOn?: boolean }> = ({ expression: e, t, headphonesOn = true }) => {
   const blink = (t * 0.8) % 2.7 < 0.08;
   const lean = e === "excited" ? 1 : 0;
-  const bounce = e === "dancing" ? Math.abs(Math.sin(t * 9)) * -22 : e === "excited" ? Math.sin(t * 14) * 3 : Math.sin(t * 1.6) * 2;
-  const rot = e === "dancing" ? Math.sin(t * 9) * 8 : e === "furious" ? Math.sin(t * 40) * 1.5 : 0;
-  const face = e === "furious" ? "#C4533F" : SKIN;
+  const bounce = e === "dancing" ? Math.abs(Math.sin(t * 9)) * -22 : e === "excited" ? Math.sin(t * 14) * 3 : e === "giggling" ? Math.abs(Math.sin(t * 16)) * -6 : e === "defeated" ? 40 : Math.sin(t * 1.6) * 2;
+  const rot = e === "dancing" ? Math.sin(t * 9) * 8 : e === "furious" || e === "angry" ? Math.sin(t * 40) * 1.5 : e === "defeated" ? -7 : e === "giggling" ? Math.sin(t * 16) * 2 : 0;
+  const face = e === "furious" || e === "angry" ? "#C4533F" : SKIN;
   const ex = [162, 238], ey = 198;
 
   const eyes = (() => {
@@ -22,13 +23,18 @@ export const Bunty: React.FC<{ expression: BuntyExpression; t: number; headphone
       case "nervous": case "bitingNails": return ex.map((x) => <g key={x}><ellipse cx={x} cy={ey} rx={15} ry={17} fill="#fff" /><circle cx={x - 4} cy={ey + 3} r={6} fill="#1B1414" /></g>);
       case "furious": return ex.map((x, i) => <g key={x}><ellipse cx={x} cy={ey + 2} rx={15} ry={9} fill="#fff" /><circle cx={x} cy={ey + 3} r={6} fill="#1B1414" /><path d={`M${x - 22} ${ey - 22 + (i ? 12 : 0)} L${x + 22} ${ey - 22 + (i ? 0 : 12)}`} stroke="#1B1414" strokeWidth={9} strokeLinecap="round" /></g>);
       case "smug": case "grumpy": return ex.map((x) => <g key={x}><ellipse cx={x} cy={ey} rx={15} ry={10} fill="#fff" /><circle cx={x + 3} cy={ey + 2} r={6.5} fill="#1B1414" /><path d={`M${x - 17} ${ey - 5} h34`} stroke={SKIN_D} strokeWidth={8} strokeLinecap="round" /></g>);
-      case "dancing": return ex.map((x) => <path key={x} d={`M${x - 15} ${ey + 4} q15 -16 30 0`} stroke="#1B1414" strokeWidth={6} fill="none" strokeLinecap="round" />);
+      case "dancing": case "giggling": return ex.map((x) => <path key={x} d={`M${x - 15} ${ey + 4} q15 -16 30 0`} stroke="#1B1414" strokeWidth={6} fill="none" strokeLinecap="round" />);
+      case "shocked": return ex.map((x) => <g key={x}><circle cx={x} cy={ey} r={24} fill="#fff" stroke="#1B1414" strokeWidth={3} /><circle cx={x} cy={ey} r={6} fill="#1B1414" /></g>);
+      case "angry": return ex.map((x, i) => <g key={x}><ellipse cx={x} cy={ey + 2} rx={15} ry={9} fill="#fff" /><circle cx={x} cy={ey + 3} r={6} fill="#1B1414" /><path d={`M${x - 22} ${ey - 22 + (i ? 12 : 0)} L${x + 22} ${ey - 22 + (i ? 0 : 12)}`} stroke="#1B1414" strokeWidth={9} strokeLinecap="round" /></g>);
+      case "peeking": return ex.map((x) => <g key={x}><ellipse cx={x} cy={ey} rx={16} ry={14} fill="#fff" /><circle cx={x - 7 + Math.sin(t * 2) * 4} cy={ey + 2} r={7} fill="#1B1414" /></g>);
+      case "defeated": return ex.map((x) => <g key={x}><ellipse cx={x} cy={ey + 4} rx={14} ry={8} fill="#fff" /><circle cx={x} cy={ey + 7} r={5} fill="#1B1414" /><path d={`M${x - 17} ${ey} h34`} stroke={SKIN_D} strokeWidth={9} strokeLinecap="round" /></g>);
       default: return ex.map((x) => <g key={x}><ellipse cx={x} cy={ey} rx={14} ry={13} fill="#fff" /><circle cx={x + 4} cy={ey + 2} r={7} fill="#1B1414" /><circle cx={x + 6} cy={ey - 1} r={2} fill={NEON} /></g>);
     }
   })();
   const brows = e === "nervous" || e === "bitingNails" ? [<path key={1} d="M146 168 L178 160" stroke="#1B1414" strokeWidth={7} strokeLinecap="round" />, <path key={2} d="M222 160 L254 168" stroke="#1B1414" strokeWidth={7} strokeLinecap="round" />]
     : e === "smug" || e === "grumpy" ? [<path key={1} d="M144 170 L180 174" stroke="#1B1414" strokeWidth={7} strokeLinecap="round" />, <path key={2} d="M220 164 L256 156" stroke="#1B1414" strokeWidth={7} strokeLinecap="round" />]
-    : e === "furious" ? [] : [<path key={1} d="M146 164 q16 -10 32 -2" stroke="#1B1414" strokeWidth={7} fill="none" strokeLinecap="round" />, <path key={2} d="M222 162 q16 -8 32 2" stroke="#1B1414" strokeWidth={7} fill="none" strokeLinecap="round" />];
+    : e === "furious" || e === "angry" ? [] : e === "shocked" ? [<path key={1} d="M144 150 q18 -14 34 -4" stroke="#1B1414" strokeWidth={7} fill="none" strokeLinecap="round" />, <path key={2} d="M222 146 q16 -10 34 4" stroke="#1B1414" strokeWidth={7} fill="none" strokeLinecap="round" />]
+    : e === "defeated" ? [<path key={1} d="M146 172 L178 164" stroke="#1B1414" strokeWidth={7} strokeLinecap="round" />, <path key={2} d="M222 164 L254 172" stroke="#1B1414" strokeWidth={7} strokeLinecap="round" />] : [<path key={1} d="M146 164 q16 -10 32 -2" stroke="#1B1414" strokeWidth={7} fill="none" strokeLinecap="round" />, <path key={2} d="M222 162 q16 -8 32 2" stroke="#1B1414" strokeWidth={7} fill="none" strokeLinecap="round" />];
   const chew = Math.sin(t * 18) > 0;
   const mouth = (() => {
     switch (e) {
@@ -37,7 +43,11 @@ export const Bunty: React.FC<{ expression: BuntyExpression; t: number; headphone
       case "excited": return <ellipse cx={200} cy={256} rx={22} ry={chew ? 16 : 8} fill="#4A1E1E" />;
       case "dancing": return <path d="M162 240 q38 46 76 0z" fill="#4A1E1E" stroke="#4A1E1E" strokeWidth={4} />;
       case "nervous": return <path d="M168 258 l10 -8 l10 8 l10 -8 l10 8 l10 -8 l10 8" stroke="#4A1E1E" strokeWidth={5} fill="#fff" strokeLinejoin="round" />;
-      case "furious": return <g><path d="M164 266 q36 -30 72 0 z" fill="#4A1E1E" /><path d="M172 258 h56" stroke="#fff" strokeWidth={6} /></g>;
+      case "furious": case "angry": return <g><path d="M164 266 q36 -30 72 0 z" fill="#4A1E1E" /><path d="M172 258 h56" stroke="#fff" strokeWidth={6} /></g>;
+      case "giggling": return <path d={`M166 242 q34 ${36 + Math.sin(t * 16) * 6} 68 0z`} fill="#4A1E1E" />;
+      case "shocked": return <ellipse cx={200} cy={262} rx={18} ry={24} fill="#4A1E1E" />;
+      case "peeking": return <path d="M184 256 q16 -4 32 2" stroke="#4A1E1E" strokeWidth={5} fill="none" strokeLinecap="round" />;
+      case "defeated": return <path d="M174 266 q26 -16 52 0" stroke="#4A1E1E" strokeWidth={6} fill="none" strokeLinecap="round" />;
       case "typing": return <path d="M182 254 q18 8 36 0" stroke="#4A1E1E" strokeWidth={5} fill="none" strokeLinecap="round" />;
       default: return <path d="M180 256 h40" stroke="#4A1E1E" strokeWidth={5} strokeLinecap="round" />;
     }
@@ -55,6 +65,11 @@ export const Bunty: React.FC<{ expression: BuntyExpression; t: number; headphone
       case "facepalm": return [[[110, 360], [100, 440], [150, 480]], [[290, 360], [270, 330], [205, 200]]];
       case "furious": { const th = Math.min(1, ((t * 2) % 10)); return [[[110, 350], [70, 270], [90, 170 + th]], [[290, 350], [330, 270], [310, 170]]]; }
       case "grumpy": return [[[110, 360], [120, 440], [190, 420]], [[290, 360], [280, 440], [210, 420]]];
+      case "giggling": return [[[110, 360], [110, 450], [180, 470 + k(16) * 6]], [[290, 360], [290, 450], [220, 470 - k(16) * 6]]];
+      case "shocked": return [[[110, 350], [60, 330], [70, 250]], [[290, 350], [340, 330], [330, 250]]];
+      case "angry": { const bang = Math.abs(Math.sin(t * 7)); return [[[110, 360], [100, 440], [150, 480]], [[290, 350], [370, 300], [400 + bang * 40, 230 + bang * 30]]]; }
+      case "peeking": return [[[110, 350], [100, 330], [140, 310]], [[290, 350], [300, 330], [260, 310]]];
+      case "defeated": return [[[110, 360], [96, 450], [110, 520]], [[290, 360], [304, 450], [290, 520]]];
       default: return [[[110, 360], [100, 440], [150, 480]], [[290, 360], [300, 440], [250, 480]]];
     }
   })();
@@ -87,7 +102,7 @@ export const Bunty: React.FC<{ expression: BuntyExpression; t: number; headphone
       {(e === "nervous" || e === "bitingNails") && <path d={`M290 ${150 + ((t * 40) % 40)} q14 18 0 30 q-14 -12 0 -30z`} fill="#8FD0F2" />}
       {e === "furious" && [0, 1].map((i) => <path key={i} d={`M${130 + i * 140} 80 q-10 -20 6 -36 q16 -16 6 -34`} stroke="#E5E7EB" strokeWidth={8} fill="none" opacity={0.6 + 0.4 * Math.sin(t * 10 + i)} />)}
       {/* chips packet: in hand when smug or excited, on the desk otherwise */}
-      {(e === "smug" || e === "excited" || e === "grumpy") && <g transform={`translate(${e === "excited" ? 70 : 286} ${e === "excited" ? 388 : 402}) rotate(${e === "excited" ? -12 : 10})`}>
+      {(e === "smug" || e === "excited" || e === "grumpy" || e === "giggling") && <g transform={`translate(${e === "excited" ? 70 : 286} ${e === "excited" ? 388 : 402}) rotate(${e === "excited" ? -12 : 10})`}>
         <path d="M-34 -50 L34 -50 L40 50 L-40 50Z" fill="#F97316" /><path d="M-34 -50 L34 -50 L32 -38 L-32 -38Z" fill="#FDE047" />
         <text x={0} y={10} textAnchor="middle" fontSize={20} fontWeight={800} fill="#fff" fontFamily="sans-serif">CHIPS</text></g>}
       {arms.map((a, i) => arm(a, String(i)))}

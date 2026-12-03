@@ -65,3 +65,37 @@ The countdown line mentions the hero by name, so update `lines.countdown` too.
 
 Edit `src/timings.ts` (seconds on the 55 s grid). Clue slots are `clueTimes` + `clueSeconds`; the nightmare's six cuts
 split `montage` evenly. Preview a moment without a full render: `node tools/stills.mjs ep1 31,48.5`.
+
+---
+
+## Episode 2 — "Bunty Gate ke Bahar" (composition `BuntyEp2GateKeBahar`)
+
+Output: `out/bunty-ep2-gate-ke-bahar.mp4` (1080x1920, 30 fps, 63.3 s — the length of `public/bunty-ep2.mp3`).
+
+| Path | What |
+|---|---|
+| `src/timings-ep2.ts` | every Ep2 scene time on the 58 s design grid, scaled to the audio |
+| `src/episodes/ep2.json` | all Ep2 content: hero (Neha), bubble lines, window labels, folders, leak counter, Teams/Copilot panel text, end card |
+| `src/EpisodeTwo.tsx` | the nine scenes, the effect cues, the composition |
+| `src/components/ep2kit.tsx` | BuildingExterior, BlockedScreen, FlyingFolder, FishingNet, LeakCounter, BrickSeal, WindowBlind, BuildingCutaway, FileTransfer, AppPanel, ShieldDome, AccessDenied |
+
+```bash
+npm run render:ep2
+```
+
+Outside tools are only plain grey rounded squares with the generic labels from `windows` in the JSON. The MS Teams and
+Microsoft Copilot panels use plain generic icons; drop approved images at `public/assets/teams.png` and
+`public/assets/copilot.png` and they are used automatically on the next render.
+
+## Making Episode 3 on the Episode 2 template
+
+1. Put the voice-over at `public/bunty-ep3.mp3`.
+2. Copy `src/episodes/ep2.json` to `src/episodes/ep3.json` and change: `id`, `title`, `audio`; `hero` (name + look);
+   every entry in `lines`; `blockedScreen`; `windows` (three generic labels); `folders` (four labels); `leakCounter`
+   (`label` and the three `values`); `teams` and `copilot` (panel texts, file name, prompt, summary bullets, labels);
+   `accessDenied`; `endCard` (`lines`, `email`, `teaser`).
+3. Register it in `src/Root.tsx`: copy the `BuntyEp2GateKeBahar` `<Composition>` block, give it a new `id`
+   (e.g. `BuntyEp3…`) and `import ep3 from "./episodes/ep3.json"` as its `episode`.
+4. If the story beats differ, copy `src/timings-ep2.ts` to `src/timings-ep3.ts` and retime; a different story
+   structure gets its own `EpisodeThree.tsx` built from the same kit (characters, sets, `ui.tsx`, `ep2kit.tsx`).
+5. Render: `npx remotion render src/index.ts <new id> out/bunty-ep3.mp4`
