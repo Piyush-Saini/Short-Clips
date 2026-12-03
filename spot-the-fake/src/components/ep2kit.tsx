@@ -257,7 +257,7 @@ export const BlockedScreen: React.FC<{ k: number; text: string; t: number; loadi
 
 // ---------------------------------------------------------------- LeakCounter
 export const LeakCounter: React.FC<{ label: string; value: number; k: number; bump: number }> = ({ label, value, k, bump }) => k <= 0 ? null : (
-  <div style={{ position: "absolute", right: 36, top: 200, zIndex: 60, transform: `scale(${spring(k, 11, 7) * (1 + 0.15 * Math.max(0, 1 - bump * 4))})`, transformOrigin: "100% 0",
+  <div style={{ position: "absolute", right: 36, top: 96, zIndex: 60, transform: `scale(${spring(k, 11, 7) * (1 + 0.15 * Math.max(0, 1 - bump * 4))})`, transformOrigin: "100% 0",
     background: COL.red, color: "#fff", fontFamily: FONT, fontWeight: 800, fontSize: 46, padding: "16px 30px", borderRadius: 30, boxShadow: "0 10px 30px rgba(239,68,68,0.5)", display: "flex", gap: 14, alignItems: "center" }}>
     <svg width={44} height={36} viewBox="0 0 50 40"><path d="M2 8 h16 l4 4 h26 v26 h-46z" fill="#FDE68A" /></svg>{label}: <span style={{ fontVariantNumeric: "tabular-nums" }}>{value}</span>
   </div>

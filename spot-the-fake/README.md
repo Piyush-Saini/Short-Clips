@@ -71,6 +71,15 @@ split `montage` evenly. Preview a moment without a full render: `node tools/stil
 ## Episode 2 — "Bunty Gate ke Bahar" (composition `BuntyEp2GateKeBahar`)
 
 Output: `out/bunty-ep2-gate-ke-bahar.mp4` (1080x1920, 30 fps, 63.3 s — the length of `public/bunty-ep2.mp3`).
+The first cut is kept as `out/bunty-ep2-gate-ke-bahar-v1.mp4` for comparison.
+
+**v2 (current):** timed to the voice-over itself — speech chunks measured with silence detection and English anchor
+words ("teams", "microsoft", "access denied", "info sec"…) located with an offline keyword spotter (pocketsphinx), so
+every line starts on the chunk that says it. Staged as one shot per beat with a moving camera, big characters, and at
+most one line of text on screen: speech bubbles for characters, a fixed caption band below the faces for narration.
+
+To re-anchor timings to a new read, list its speech chunks:
+`ffmpeg -i public/bunty-ep2.mp3 -af silencedetect=noise=-32dB:d=0.3 -f null -` and move the values in `src/timings-ep2.ts`.
 
 | Path | What |
 |---|---|
