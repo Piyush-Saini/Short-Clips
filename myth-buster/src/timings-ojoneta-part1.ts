@@ -8,7 +8,7 @@ const NEVER = 1e6;
 
 const DESIGN = {
   // S1 · Office — "Vivek, maine notice kiya hai… tumhari OJONETA ki prescriptions kam ho gayi hain"
-  s1: { start: 0, end: 5.0, chart: 0.15, walkEnd: 1.6, cloud: 1.5, calm: 3.4, lines: [0.3, 3.6], title: 2.3 },
+  s1: { start: 0, end: 5.0, chart: 0.15, walkEnd: 1.6, calm: 3.4, lines: [0.3, 3.6], title: 2.3 },
   // S2 · Tablet turns to the map — "problem product mein nahi, tumhare doctor selection mein hai"
   s2: { start: 5.0, end: 10.2, flip: 5.3, lines: [5.4] },
   // S3 · Pins grey / specialists glow / card — "har ophthalmologist ko pitch nahi… specialist hai ya nahi… sirf specialised doctors… highly specific science-oriented"

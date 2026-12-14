@@ -25,7 +25,7 @@ const DESIGN = {
   // S9 · 6 steps + visits — "isliye ye chhe cheezein yaad rakho: ek… chhe… kam se kam 6–7 visits… tab jaake success milegi"
   s9: { start: 90.99, end: 114.66, card: 91.08, steps: [93.05, 95.38, 99.09, 101.95, 105.41, 107.93], tracker: 110.61, fill: 110.9, fillEnd: 113.36, trophy: 113.57 },
   // S10 · Lightbulb — "Us din samjha OJONETA ko special aur highly scientific kyun kehte hain"
-  s10: { start: 114.66, end: 119.66, bulb: 114.87, clear: 115.48, lines: [114.92] },
+  s10: { start: 114.66, end: 119.66, bulb: 114.87, lines: [114.92] },
   // S11 · End card (end replaced by audio + 4 s)
   s11: { start: 119.5, end: 123.66, logo: 119.6, title: 119.85, chips: 120.35 },
 };

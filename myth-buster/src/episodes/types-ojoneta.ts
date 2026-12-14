@@ -2,7 +2,7 @@ import type { Line } from "./types";
 
 /** fields both OJONETA parts share */
 type OjBase = {
-  id: string; compositionId: string; title: string; audio: string; music: string; logo: string; divisionLogo?: string; footer: string;
+  id: string; compositionId: string; title: string; audio: string; music: string; musicVolume: number; logo: string; divisionLogo?: string; footer: string;
   characters: { mr: { name: string; tag: string }; manager: { name: string; tag: string }; doctor: { name: string; clinic: string } };
   chapters: string[];
   titleCard: { series: string; title: string };

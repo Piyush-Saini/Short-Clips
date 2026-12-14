@@ -78,8 +78,18 @@ saying (the anchor phrase is noted next to each scene). If you record a new take
 `OJ1_DESIGN_AUDIO` / `OJ2_DESIGN_AUDIO` to the new length. Small length changes are scaled automatically.
 The doctor's desk deliberately has no sample boxes on it: competitor names appear only as text in bubbles.
 
-Optional assets (they're used when present, and the built-in drawing is used when not): `public/packs/ojoneta.png`,
-`public/music/warm-mentor.mp3` (volume 0.07), `public/characters/<vivek|manager|glaucoma-doctor>/<expression>.png`
+Background music: an original theme composed in code (`music/ojoneta-theme.ts`) with the anidoodle music engine in
+`../reel`, so there is nothing to license. It's rendered to fit each part:
+
+```bash
+cd ../reel && npm install
+node tools/music.mjs render ../myth-buster/music/ojoneta-theme.ts#ojonetaTheme ../myth-buster/public/music/ojoneta-part1-bed.mp3 --fit --seconds 66.7
+node tools/music.mjs render ../myth-buster/music/ojoneta-theme.ts#ojonetaTheme ../myth-buster/public/music/ojoneta-part2-bed.mp3 --fit --seconds 123.6
+```
+
+It plays at `musicVolume` (0.12, about 16 dB under the voice) and lifts once the voice-over ends.
+
+Optional assets (they're used when present, and the built-in drawing is used when not): `public/packs/ojoneta.png`, `public/characters/<vivek|manager|glaucoma-doctor>/<expression>.png`
 (expressions listed in `src/assets.ts`), and these SFX in `public/sfx/` (all `.mp3`): film-reel, sad-trombone-soft, tick,
 slide-merge, bar-grow, alert-soft, ice-chime, fridge-close, trophy, lightbulb-pop (plus the shared stamp, whoosh, pop-small,
 typewriter-soft, ding).

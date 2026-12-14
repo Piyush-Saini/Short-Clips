@@ -79,12 +79,15 @@ const cues2 = (T: Oj2Timings, ep: OjPart2Episode): Cue[] => {
 
 const f = (s: number) => Math.round(s * OJ_FPS);
 
-const Sound: React.FC<{ audio: string; music: string; cues: Cue[]; total: number; has: (p: string) => boolean }> = ({ audio, music, cues, total, has }) => (
+/** music bed: fades in, sits under the voice at `musicVolume`, lifts to ~2.5x once the voice-over ends (end card), fades out */
+const Sound: React.FC<{ audio: string; music: string; musicVolume: number; voiceEnd: number; cues: Cue[]; total: number; has: (p: string) => boolean }> = ({ audio, music, musicVolume, voiceEnd, cues, total, has }) => (
   <>
     <Audio src={staticFile(audio)} />
     {has(music) && (
-      <Audio src={staticFile(music)} loop
-        volume={(fr) => 0.07 * interpolate(fr, [0, OJ_FPS, f(total) - 2 * OJ_FPS, f(total)], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })} />
+      <Audio src={staticFile(music)}
+        volume={(fr) => musicVolume
+          * interpolate(fr, [0, OJ_FPS, f(total) - 1.5 * OJ_FPS, f(total)], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })
+          * interpolate(fr, [f(voiceEnd), f(voiceEnd) + 0.8 * OJ_FPS], [1, 2.5], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })} />
     )}
     {cues.filter((c) => has(`sfx/${c.file}`) && c.at < total).map((c, i) => (
       <Sequence key={i} from={f(c.at)} durationInFrames={c.duration ? Math.max(1, f(c.duration)) : undefined} layout="none">
@@ -129,7 +132,7 @@ export const OjonetaPart1Video: React.FC<Oj1Props> = ({ episode: ep, audioSecond
       <S6Door />
       <S7Continued />
       <Overlays chapters={ep.chapters} changes={[T.s2.start]} hideAt={T.s7.start} logoFrom={T.s2.start} logoTo={1e9} footer={ep.footer} />
-      <Sound audio={ep.audio} music={ep.music} cues={cues1(T, ep)} total={T.total} has={has} />
+      <Sound audio={ep.audio} music={ep.music} musicVolume={ep.musicVolume} voiceEnd={T.audio} cues={cues1(T, ep)} total={T.total} has={has} />
     </Shell>
   );
 };
@@ -142,7 +145,7 @@ export const OjonetaPart2Video: React.FC<Oj2Props> = ({ episode: ep, audioSecond
     <Shell ep={ep} T={T} episode={ep} has={has}>
       <S1Open /><S2Call /><S3Doctor /><S4Price /><S5Hyperaemia /><S6ColdChain /><S7Fridge /><S8Walk /><S9Steps /><S10Bulb /><S11End />
       <Overlays chapters={ep.chapters} changes={[T.s2.chapter, T.s8.chapter]} hideAt={T.s11.start} logoFrom={T.s2.start} logoTo={T.s11.start} footer={ep.footer} />
-      <Sound audio={ep.audio} music={ep.music} cues={cues2(T, ep)} total={T.total} has={has} />
+      <Sound audio={ep.audio} music={ep.music} musicVolume={ep.musicVolume} voiceEnd={T.audio} cues={cues2(T, ep)} total={T.total} has={has} />
     </Shell>
   );
 };

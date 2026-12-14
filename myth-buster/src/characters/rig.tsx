@@ -93,10 +93,14 @@ export const reach = (S: Vec, H: Vec): Vec => {
   return d <= m ? H : [S[0] + (dx / d) * m, S[1] + (dy / d) * m];
 };
 
+/** one natural blink per 7-second slot, at an irregular moment inside it (on average every ~7 s, never metronomic) */
 export const blinkAmount = (t: number, seed: number) => {
-  const period = 3 + rand(seed) * 1; // every 3–4 s
-  const ph = (t + rand(seed + 7) * 3) % period;
-  return ph < 0.14 ? 1 - Math.abs(ph - 0.07) / 0.07 : 0;
+  const SLOT = 7;
+  const tt = t + rand(seed + 7) * SLOT;
+  const n = Math.floor(tt / SLOT);
+  const at = n * SLOT + 0.5 + rand(seed * 31 + n * 7.13) * (SLOT - 1.2);
+  const ph = tt - at;
+  return ph >= 0 && ph < 0.16 ? 1 - Math.abs(ph - 0.08) / 0.08 : 0;
 };
 
 const Arm: React.FC<{ S: Vec; H: Vec; side: -1 | 1; sleeve: string; shade: string; skin: string; half: boolean; finger?: boolean; fingers?: number; palm?: boolean }> = ({ S, H, side, sleeve, shade, skin, half, finger, fingers, palm }) => {

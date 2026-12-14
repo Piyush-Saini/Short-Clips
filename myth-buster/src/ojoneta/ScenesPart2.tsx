@@ -11,7 +11,7 @@ import { EndCardBase } from "../components/EndCard";
 import { C, easeInOut, easeOut, lerp, prog } from "../theme";
 import { GlaucomaDoctor, Manager, Vivek, type GDoctorExpression, type ManagerExpression, type VivekExpression } from "./Characters";
 import {
-  AnswerCard, Checklist, ChillerBox, ColdChainJourney, DoubtCard, InfinityBadge, Lightbulb, MergeToFactory, MoodCloud,
+  AnswerCard, Checklist, ChillerBox, ColdChainJourney, DoubtCard, InfinityBadge, Lightbulb, MergeToFactory,
   PriceBars, ProductCard, VisionTimeline, VisitTracker,
 } from "./Components";
 import { RecapStrip } from "./ComponentsParts";
@@ -33,7 +33,6 @@ export const S1Open: React.FC = () => {
     <Frame span={s}>
       <ClinicDoor clinic={ep.characters.doctor.clinic} open={door * 3.4} />
       <div style={{ opacity: 1 - inside }}>
-        <div style={{ opacity: 0.55 }}><MoodCloud x={lerp(150, 330, k)} y={1180} t={t} clear={0} scale={0.32} /></div>
         <Vivek x={lerp(150, 330, k)} y={1330} s={0.82} expression="hopeful" pose="walking" walkPhase={ph} lookX={0.6} />
         <Manager x={lerp(380, 600, k)} y={1300} s={0.88} expression="confident" walking walkPhase={ph + 1.6} lookX={0.6} />
       </div>
@@ -46,9 +45,9 @@ export const S1Open: React.FC = () => {
 
 // ================================================================================================ clinic two/three-shot
 const Clinic: React.FC<{
-  items: DItem[]; doctor: GDoctorExpression; manager: ManagerExpression; vivek?: VivekExpression; cloud?: number;
+  items: DItem[]; doctor: GDoctorExpression; manager: ManagerExpression; vivek?: VivekExpression;
   baseY?: number; children?: React.ReactNode; dim?: number;
-}> = ({ items, doctor, manager, vivek = "listening", cloud = 1, baseY = 1255, children, dim = 0 }) => {
+}> = ({ items, doctor, manager, vivek = "listening", baseY = 1255, children, dim = 0 }) => {
   const { ep } = useOj();
   const t = useT();
   return (
@@ -57,7 +56,6 @@ const Clinic: React.FC<{
       <GlaucomaDoctor x={790} y={1330} s={0.95} expression={doctor} talking={isTalking(items, t, "doctor")} lookX={-0.6} />
       <GlaucomaDesk />
       <Vivek x={120} y={1390} s={0.82} expression={vivek} pose="taking-notes" lookX={0.6} />
-      {cloud > 0 && <div style={{ opacity: 0.55 * cloud }}><MoodCloud x={92} y={1236} t={t} clear={0} scale={0.32} /></div>}
       <Manager x={360} y={1340} s={0.9} expression={manager} talking={isTalking(items, t, "manager")} lookX={0.6} />
       {children}
       <BubbleStack items={items} t={t} baseY={baseY} targets={{ manager: [360, 1275], doctor: [790, 1270] }} sides={{ manager: "left", doctor: "right" }} />
@@ -153,7 +151,7 @@ export const S7Fridge: React.FC = () => {
     <Frame span={T.s7}>
       {t < cutTo + 0.3 && (
         <div style={{ position: "absolute", inset: 0 }}>
-          <Clinic items={ends(items, [cutTo + 0.3])} doctor="smiling" manager="reassuring-smile" vivek="hopeful" cloud={1} />
+          <Clinic items={ends(items, [cutTo + 0.3])} doctor="smiling" manager="reassuring-smile" vivek="hopeful" />
         </div>
       )}
       {t >= cutTo && (
@@ -180,7 +178,6 @@ export const S8Walk: React.FC = () => {
     <Frame span={T.s8}>
       <EveningClinic clinic={ep.characters.doctor.clinic} warm={1} />
       <div style={{ position: "absolute", inset: 0, background: "radial-gradient(circle at 80% 20%, rgba(255,214,140,0.35), rgba(255,214,140,0) 60%)" }} />
-      <div style={{ opacity: 0.55 }}><MoodCloud x={lerp(330, 300, k) - 120} y={1050} t={t} clear={0} scale={0.32} /></div>
       <Vivek x={lerp(330, 300, k)} y={1130} s={0.88} expression={t >= s.lines[1] ? "listening" : "amazed"} pose={t >= s.lines[0] && t < s.lines[0] + 2.5 ? "standing" : "walking"} walkPhase={ph} talking={isTalking(items, t, "mr")} lookX={0.5} />
       <Manager x={lerp(760, 730, k)} y={1105} s={0.9} expression={t >= s.lines[1] ? "explaining" : "confident"} walking={!(t >= s.lines[1] - 0.2)} walkPhase={ph + 1.6} talking={isTalking(items, t, "manager")} lookX={-0.5} />
       <BubbleStack items={items} t={t} baseY={1000} targets={{ mr: [330, 1050], manager: [760, 1025] }} sides={{ mr: "left", manager: "right" }} />
@@ -214,7 +211,6 @@ export const S10Bulb: React.FC = () => {
   return (
     <Frame span={T.s10}>
       <EveningClinic clinic={ep.characters.doctor.clinic} warm={1} />
-      <MoodCloud x={830} y={420} t={t} clear={prog(t, s.clear, s.clear + 1.2)} scale={0.7} />
       <Lightbulb x={540} y={900} start={s.bulb} t={t} />
       <Vivek x={540} y={1170} s={1.05} expression="lightbulb-smile" pose="standing" talking={isTalking(items, t, "mr")} />
       <BubbleStack items={items} t={t} baseY={720} targets={{ mr: [540, 760] }} sides={{ mr: "center" }} />

@@ -11,7 +11,7 @@ import { TitleCard } from "../components/Labels";
 import { Stamp } from "../components/Stamp";
 import { easeInOut, easeOut, lerp, prog } from "../theme";
 import { Manager, Vivek, type ManagerExpression, type VivekExpression } from "./Characters";
-import { Checklist, MoodCloud, VisitTracker } from "./Components";
+import { Checklist, VisitTracker } from "./Components";
 import { ClinicMap, RxTrendChart, SpecialistCard, TabletScreen, ToBeContinued } from "./ComponentsParts";
 import { ClinicDoor, Office } from "./Sets";
 import { Frame, ends, useOjCtx } from "./Shared";
@@ -34,7 +34,6 @@ export const S1to3Office: React.FC = () => {
   const managerE: ManagerExpression = t < s1.calm ? "concerned" : t < s2.start ? "reassuring-smile" : "explaining";
   const titleK = prog(t, s1.title - 0.2, s1.title + 0.2) * (1 - prog(t, s2.start - 0.35, s2.start));
   const tabletOut = prog(t, s3.card - 0.4, s3.card);
-  const cloudIn = easeOut(prog(t, s1.cloud, s1.cloud + 0.5));
   const W = 900, H = 600;
   return (
     <Frame span={{ start: s1.start, end: s3.end }}>
@@ -47,7 +46,6 @@ export const S1to3Office: React.FC = () => {
         />
       </div>
       <SpecialistCard text={ep.s3.card} badges={ep.product.badges} start={s3.card} badgeStarts={s3.badges} t={t} y={270} />
-      <div style={{ opacity: 0.85 * cloudIn }}><MoodCloud x={vx} y={1175} t={t} clear={0} scale={0.42} /></div>
       <Vivek x={vx} y={1330} s={0.88} expression={vivekE} pose={walk < 1 ? "walking" : "standing"} walkPhase={t * 7} talking={isTalking(items, t, "mr")} lookX={0.5} />
       <Manager x={740} y={1310} s={0.9} expression={managerE} holding="tablet" talking={isTalking(items, t, "manager")} lookX={-0.5} />
       <BubbleStack items={items} t={t} baseY={1100} targets={{ mr: [300, 1250], manager: [740, 1235] }} sides={{ mr: "left", manager: "right" }} />
@@ -76,7 +74,6 @@ export const S4S5Profile: React.FC<{ half: 1 | 2 }> = ({ half }) => {
   return (
     <Frame span={s} fade={half === 1 ? 0.3 : 0.01}>
       <Office dim={0.55} />
-      <div style={{ opacity: happy ? 0.55 : 0.8 }}><MoodCloud x={770} y={1240} t={t} clear={0} scale={happy ? 0.32 : 0.38} /></div>
       <Manager x={300} y={1400} s={0.82} expression={count > 0 ? "counting-on-fingers" : "explaining"} count={count} talking={isTalking(items, t, "manager")} lookX={0.4} />
       <Vivek x={770} y={1410} s={0.82} expression={vivek} pose={half === 1 ? "taking-notes" : "standing"} talking={isTalking(items, t, "mr")} lookX={-0.4} />
       <div style={{ opacity: 1 - cardOut }}>
@@ -102,7 +99,6 @@ export const S6Door: React.FC = () => {
   return (
     <Frame span={s}>
       <ClinicDoor clinic={ep.characters.doctor.clinic} open={easeOut(prog(t, s.door, s.door + 0.7))} />
-      <div style={{ opacity: 0.55 }}><MoodCloud x={lerp(110, 270, k)} y={1165} t={t} clear={0} scale={0.32} /></div>
       <Vivek x={lerp(110, 270, k)} y={1330} s={0.82} expression="hopeful" pose="walking" walkPhase={ph} lookX={0.6} />
       <Manager x={lerp(360, 520, k)} y={1300} s={0.88} expression="confident" walking walkPhase={ph + 1.6} holding="bag" talking={isTalking(items, t, "manager")} lookX={0.6} />
       <BubbleStack items={items} t={t} baseY={1110} targets={{ manager: [lerp(360, 520, k), 1230] }} sides={{ manager: "left" }} />
