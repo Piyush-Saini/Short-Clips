@@ -1,4 +1,4 @@
-export type Speaker = "mr" | "chemist" | "doctor" | "receptionist";
+export type Speaker = "mr" | "chemist" | "doctor" | "receptionist" | "manager";
 export type Line = { speaker: Speaker; text: string; expression?: string };
 export type Pack = { name: string; image: string; band: string; claims?: string[]; molecule?: string };
 

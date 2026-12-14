@@ -46,7 +46,7 @@ export const exprOf = <E extends string>(items: DItem[], t: number, who: Speaker
 };
 
 // ------------------------------------------------------------------ SpeechBubble
-const BORDER: Record<Speaker, string> = { mr: C.accent, chemist: C.amber, doctor: C.ink, receptionist: "#E56B8A" };
+const BORDER: Record<Speaker, string> = { mr: C.accent, chemist: C.amber, doctor: C.ink, receptionist: "#E56B8A", manager: C.primary };
 const PAD_X = 34;
 const PAD_Y = 22;
 

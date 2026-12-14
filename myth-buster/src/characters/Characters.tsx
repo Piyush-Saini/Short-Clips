@@ -151,6 +151,31 @@ export const Suresh: React.FC<Base & { expression: SureshExpression }> = (p) => 
 };
 
 // ------------------------------------------------------------------------------------------------ DOCTOR
+export const DOCTOR_COAT = (
+    <g>
+      {/* tie */}
+      <path d="M -8 100 L 8 100 L 12 230 L 0 252 L -12 230 Z" fill="#7B1E2B" />
+      <path d="M -10 92 L 10 92 L 7 106 L -7 106 Z" fill="#5E1520" />
+      {/* white coat panels with lapels */}
+      <path d="M -96 130 Q -96 90 -60 86 L -22 86 L -8 160 L -22 300 L -26 420 L -86 420 L -80 336 Z" fill="#FAFBFC" stroke="#DDE3EA" strokeWidth={3} />
+      <path d="M 96 130 Q 96 90 60 86 L 22 86 L 8 160 L 22 300 L 26 420 L 86 420 L 80 336 Z" fill="#FAFBFC" stroke="#DDE3EA" strokeWidth={3} />
+      <path d="M -22 86 L -40 150 L -10 168" fill="none" stroke="#DDE3EA" strokeWidth={4} />
+      <path d="M 22 86 L 40 150 L 10 168" fill="none" stroke="#DDE3EA" strokeWidth={4} />
+      <rect x={34} y={200} width={36} height={8} rx={3} fill="#DDE3EA" />
+      <rect x={44} y={176} width={6} height={30} rx={3} fill="#1F5FBF" />
+    </g>
+);
+
+export const rimlessSpecs = (lx: number) => (
+    <g>
+      <rect x={-44 + lx} y={-15} width={38} height={30} rx={11} fill="#DCEBFA" fillOpacity={0.18} stroke="#8FA3B8" strokeWidth={2.5} />
+      <rect x={6 + lx} y={-15} width={38} height={30} rx={11} fill="#DCEBFA" fillOpacity={0.18} stroke="#8FA3B8" strokeWidth={2.5} />
+      <path d={`M ${-6 + lx} -4 Q ${lx} -9 ${6 + lx} -4`} stroke="#8FA3B8" strokeWidth={3} fill="none" />
+      <path d={`M ${-44 + lx} -6 L -58 -2 M ${44 + lx} -6 L 58 -2`} stroke="#8FA3B8" strokeWidth={3} />
+      <path d={`M ${-36 + lx} -8 l 10 -3`} stroke="#fff" strokeWidth={3} opacity={0.8} />
+    </g>
+  );
+
 export type DoctorExpression = "neutral" | "curious" | "skeptical" | "leaning-in" | "surprised" | "convinced-smile" | "writing";
 const DOCTOR: Look = {
   skin: "#C08A64", skinShade: "#9E6C49", hair: "#B3B3B3", hairStyle: "saltpepper",
@@ -176,30 +201,8 @@ export const Doctor: React.FC<Base & { expression: DoctorExpression; silhouette?
             : e === "curious" ? { L: [-86, 296], R: [40, 70] }
               : { L: [-86, 300], R: [86, 300] };
   const lean = p.lean ?? (e === "skeptical" ? -5 : e === "leaning-in" ? 6 : e === "curious" ? 3 : 0);
-  const coat = (
-    <g>
-      {/* tie */}
-      <path d="M -8 100 L 8 100 L 12 230 L 0 252 L -12 230 Z" fill="#7B1E2B" />
-      <path d="M -10 92 L 10 92 L 7 106 L -7 106 Z" fill="#5E1520" />
-      {/* white coat panels with lapels */}
-      <path d="M -96 130 Q -96 90 -60 86 L -22 86 L -8 160 L -22 300 L -26 420 L -86 420 L -80 336 Z" fill="#FAFBFC" stroke="#DDE3EA" strokeWidth={3} />
-      <path d="M 96 130 Q 96 90 60 86 L 22 86 L 8 160 L 22 300 L 26 420 L 86 420 L 80 336 Z" fill="#FAFBFC" stroke="#DDE3EA" strokeWidth={3} />
-      <path d="M -22 86 L -40 150 L -10 168" fill="none" stroke="#DDE3EA" strokeWidth={4} />
-      <path d="M 22 86 L 40 150 L 10 168" fill="none" stroke="#DDE3EA" strokeWidth={4} />
-      <rect x={34} y={200} width={36} height={8} rx={3} fill="#DDE3EA" />
-      <rect x={44} y={176} width={6} height={30} rx={3} fill="#1F5FBF" />
-    </g>
-  );
   const lx = (p.lookX ?? 0) * 9;
-  const specs = (
-    <g>
-      <rect x={-44 + lx} y={-15} width={38} height={30} rx={11} fill="#DCEBFA" fillOpacity={0.18} stroke="#8FA3B8" strokeWidth={2.5} />
-      <rect x={6 + lx} y={-15} width={38} height={30} rx={11} fill="#DCEBFA" fillOpacity={0.18} stroke="#8FA3B8" strokeWidth={2.5} />
-      <path d={`M ${-6 + lx} -4 Q ${lx} -9 ${6 + lx} -4`} stroke="#8FA3B8" strokeWidth={3} fill="none" />
-      <path d={`M ${-44 + lx} -6 L -58 -2 M ${44 + lx} -6 L 58 -2`} stroke="#8FA3B8" strokeWidth={3} />
-      <path d={`M ${-36 + lx} -8 l 10 -3`} stroke="#fff" strokeWidth={3} opacity={0.8} />
-    </g>
-  );
+  const specs = rimlessSpecs(lx);
   const pen = e === "writing" ? <g transform="rotate(30)"><rect x={-4} y={-46} width={8} height={50} rx={3} fill="#0B2545" /></g> : undefined;
   const body = (
     <Placed x={p.x} y={p.y} s={p.s} opacity={p.opacity}>
@@ -208,7 +211,7 @@ export const Doctor: React.FC<Base & { expression: DoctorExpression; silhouette?
           t={t} seed={23} look={DOCTOR} face={DOCTOR_FACE[e]} arms={arms} talking={p.talking} lookX={p.lookX}
           legs="none" lean={lean} headDY={e === "leaning-in" ? 6 : 0} headTilt={e === "curious" ? -6 : 0}
           sleeveColor="#FAFBFC" sleeveShade="#C9D2DC"
-          torsoOverlay={coat} headOverlay={specs} inHandR={pen}
+          torsoOverlay={DOCTOR_COAT} headOverlay={specs} inHandR={pen}
         />
       </g>
     </Placed>

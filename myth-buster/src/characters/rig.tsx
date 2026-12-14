@@ -10,7 +10,7 @@ export type Look = {
   skin: string;
   skinShade: string;
   hair: string;
-  hairStyle: "neat" | "side" | "saltpepper" | "bun" | "short";
+  hairStyle: "neat" | "side" | "saltpepper" | "bun" | "short" | "wavy" | "temples";
   shirt: string;
   shirtShade: string;
   sleeves: "full" | "half";
@@ -31,6 +31,7 @@ export type Arms = {
   R: Vec; // screen-right hand target
   front?: "L" | "R"; // which arm is drawn last (crossed arms)
   fingerR?: boolean; // raised index finger on the right hand
+  fingersR?: number; // counting: this many raised fingers on the right hand
   palmsTogether?: boolean; // namaste
 };
 
@@ -98,7 +99,7 @@ export const blinkAmount = (t: number, seed: number) => {
   return ph < 0.14 ? 1 - Math.abs(ph - 0.07) / 0.07 : 0;
 };
 
-const Arm: React.FC<{ S: Vec; H: Vec; side: -1 | 1; sleeve: string; shade: string; skin: string; half: boolean; finger?: boolean; palm?: boolean }> = ({ S, H, side, sleeve, shade, skin, half, finger, palm }) => {
+const Arm: React.FC<{ S: Vec; H: Vec; side: -1 | 1; sleeve: string; shade: string; skin: string; half: boolean; finger?: boolean; fingers?: number; palm?: boolean }> = ({ S, H, side, sleeve, shade, skin, half, finger, fingers, palm }) => {
   const Hh = reach(S, H);
   const E = ik(S, Hh, side);
   const w = 36;
@@ -122,6 +123,10 @@ const Arm: React.FC<{ S: Vec; H: Vec; side: -1 | 1; sleeve: string; shade: strin
         <circle cx={Hh[0]} cy={Hh[1]} r={18} fill={skin} />
       )}
       {finger && <rect x={Hh[0] - 6} y={Hh[1] - 46} width={12} height={36} rx={6} fill={skin} />}
+      {!!fingers && Array.from({ length: fingers }, (_, i) => {
+        const a = fingers === 1 ? 0 : -24 + (48 * i) / (fingers - 1);
+        return <rect key={i} x={Hh[0] - 5} y={Hh[1] - 44} width={10} height={32} rx={5} fill={skin} transform={`rotate(${a} ${Hh[0]} ${Hh[1] - 8})`} />;
+      })}
     </g>
   );
 };
@@ -166,6 +171,20 @@ const Hair: React.FC<{ look: Look; back?: boolean }> = ({ look, back }) => {
         <g>
           <circle cx={0} cy={-84} r={30} fill={c} />
           <path d="M -62 10 C -70 -60 -30 -86 2 -84 C 36 -84 70 -60 62 10 C 58 -20 50 -36 30 -46 Q 0 -30 -30 -46 C -48 -36 -58 -20 -62 10 Z" fill={c} />
+        </g>
+      );
+    case "wavy":
+      return (
+        <g>
+          <path d="M -62 -2 C -72 -64 -30 -92 6 -88 C 46 -86 72 -58 62 -2 C 58 -24 52 -38 40 -44 C 30 -36 18 -46 6 -40 C -6 -48 -18 -38 -30 -44 C -44 -40 -56 -24 -62 -2 Z" fill={c} />
+          {[-34, -10, 14, 38].map((x, i) => <path key={i} d={`M ${x - 12} -70 q 10 -14 22 0`} stroke="#fff" strokeOpacity={0.14} strokeWidth={5} fill="none" />)}
+        </g>
+      );
+    case "temples":
+      return (
+        <g>
+          <path d="M -60 -8 C -66 -58 -34 -86 4 -84 C 40 -84 66 -60 60 -10 C 52 -30 46 -44 30 -50 C 10 -40 -24 -40 -44 -46 C -52 -34 -56 -22 -60 -8 Z" fill={c} />
+          <path d="M -60 -8 C -62 -24 -58 -36 -50 -44 L -46 -10 Z M 60 -10 C 62 -24 58 -36 50 -44 L 46 -10 Z" fill="#A9A9A9" />
         </g>
       );
     default:
@@ -308,7 +327,7 @@ export const Rig: React.FC<RigProps> = (p) => {
   );
 
   const armL = <Arm key="L" S={SH_L} H={arms.L} side={-1} sleeve={sleeve} shade={sleeveShade} skin={look.skin} half={half} palm={arms.palmsTogether} />;
-  const armR = <Arm key="R" S={SH_R} H={arms.R} side={1} sleeve={sleeve} shade={sleeveShade} skin={look.skin} half={half} finger={arms.fingerR} palm={arms.palmsTogether} />;
+  const armR = <Arm key="R" S={SH_R} H={arms.R} side={1} sleeve={sleeve} shade={sleeveShade} skin={look.skin} half={half} finger={arms.fingerR} fingers={arms.fingersR} palm={arms.palmsTogether} />;
   const handL = reach(SH_L, arms.L);
   const handR = reach(SH_R, arms.R);
   const order = arms.front === "L" ? [armR, armL] : [armL, armR];

@@ -1,0 +1,119 @@
+{
+  "id": "ojoneta-success-formula",
+  "compositionId": "OjonetaSuccessFormula",
+  "title": "OJONETA — Success Ka Formula",
+  "audio": "audio/ojoneta-success-formula.mp3",
+  "music": "music/warm-mentor.mp3",
+  "logo": "brand/logo.png",
+  "divisionLogo": "brand/division-logo.png",
+  "footer": "For internal training only",
+
+  "characters": {
+    "mr": { "name": "Vivek", "tag": "Vivek · MR" },
+    "manager": { "name": "Manager", "tag": "Manager" },
+    "doctor": { "name": "Doctor", "clinic": "Glaucoma Clinic" }
+  },
+
+  "chapters": ["PART 1 · SAHI DOCTOR KAUN?", "PART 2 · THE CALL", "PART 3 · DEBRIEF"],
+
+  "product": {
+    "name": "OJONETA",
+    "molecule": "Latanoprost + Netarsudil FDC",
+    "image": "packs/ojoneta.png",
+    "band": "#13A89E",
+    "badges": ["Highly Specific", "Science-Oriented"],
+    "uses": ["Add-on", "Switch"]
+  },
+  "competitor": { "company": "Sun Pharma" },
+
+  "s1": {
+    "lines": [
+      { "speaker": "mr", "text": "OJONETA… success nahi mil rahi!!", "expression": "frustrated" },
+      { "speaker": "manager", "text": "Vivek, upset mat ho — OJONETA is not your regular product.", "expression": "reassuring-smile" }
+    ],
+    "meterLabel": "OJONETA Rx"
+  },
+  "s2": {
+    "lines": [
+      { "speaker": "manager", "text": "OJONETA highly specific, science-oriented product hai — sirf bahut specific doctors likhte hain.", "expression": "explaining" },
+      { "speaker": "mr", "text": "Okay Sir.", "expression": "listening" }
+    ]
+  },
+  "profile": {
+    "title": "Ideal OJONETA Doctor",
+    "rows": [
+      { "text": "Aggressive Target IOP", "sub": "eye pressure kaafi neeche", "icon": "gauge" },
+      { "text": "Glaucoma specialist — 2nd line & above", "sub": "", "icon": "eye" },
+      { "text": "Rx mein har molecule — especially Latanoprost & Netarsudil", "sub": "", "icon": "rx" },
+      { "text": "Strong glaucoma OPD follow-up + counselling", "sub": "", "icon": "people" },
+      { "text": "RCPA data + sample utilisation", "sub": "", "icon": "chart" },
+      { "text": "6–7 visits se pehle NO conclusion", "sub": "", "icon": "calendar" }
+    ],
+    "stamp": "SABSE ZAROORI",
+    "s4lines": [
+      { "speaker": "mr", "text": "Ohh, theek hai Sir!", "expression": "hopeful" },
+      { "speaker": "manager", "text": "Chalo, main dikhata hoon.", "expression": "confident" }
+    ]
+  },
+  "s5": {
+    "lines": [
+      { "speaker": "manager", "text": "Good morning, Sir! 5 minute? Glaucoma ke liye ek nayi FDC introduce karni hai.", "expression": "explaining" },
+      { "speaker": "doctor", "text": "Good morning. Oh, new launch?", "expression": "curious" }
+    ]
+  },
+  "s6": {
+    "lines": [
+      { "speaker": "doctor", "text": "Doosri companies se suna hai… Sun Pharma ke samples bhi aaye the. Par kabhi try nahi kiya.", "expression": "curious" }
+    ]
+  },
+  "s7": {
+    "lines": [
+      { "speaker": "manager", "text": "Sir, hum + 4 companies — same manufacturer se launch. Lifetime therapy hai, isliye price ~50% kam.", "expression": "explaining" },
+      { "speaker": "doctor", "text": "A great initiative! Remind karte rehna…", "expression": "impressed" }
+    ],
+    "mankind": "Mankind",
+    "company": "Company",
+    "factory": "Same manufacturer",
+    "stamp": "~50% kam",
+    "lifetime": "Glaucoma = Lifetime therapy"
+  },
+  "s8": {
+    "doubt": "DOUBT #1 · HYPERAEMIA",
+    "lines": [
+      { "speaker": "doctor", "text": "…but honestly, Netarsudil ke saath hyperaemia — it's a bothering front.", "expression": "concerned" },
+      { "speaker": "manager", "text": "Agreed, Sir. Par sahi counselling + aggressive IOP lowering se patient ki kitne saal ki nazar bach sakti hai.", "expression": "agreeing-nod" }
+    ],
+    "answer": "Counselling + Aggressive IOP lowering = Saalon ki nazar safe",
+    "timelineLabel": "Years of vision",
+    "note": "Har patient ke liye nahi"
+  },
+  "s9": {
+    "doubt": "DOUBT #2 · COLD CHAIN",
+    "lines": [
+      { "speaker": "doctor", "text": "Cold chain management bhi stressful hai.", "expression": "concerned" },
+      { "speaker": "manager", "text": "OJONETA ke saath aap 100% stress-free, Sir!", "expression": "confident" }
+    ],
+    "stops": ["Manufacturing site", "Time-locked cold storage transfers", "Ice-packed boxes", "Retail / aapka counter"]
+  },
+  "s10": {
+    "lines": [
+      { "speaker": "doctor", "text": "Amazing! Do samples meri pharmacy ke fridge mein rakhwa do.", "expression": "smiling" },
+      { "speaker": "manager", "text": "Thank you, Sir! Hamare samples bhi chiller box mein aate hain.", "expression": "reassuring-smile" }
+    ]
+  },
+  "s11": {
+    "lines": [
+      { "speaker": "mr", "text": "Sir, aapne toh Dr ko topic se hatne hi nahi diya!", "expression": "amazed" },
+      { "speaker": "manager", "text": "Yeh normally 6–7 calls ka kaam hai. Dr hamesha itna time nahi dega.", "expression": "explaining" }
+    ]
+  },
+  "steps": {
+    "title": "OJONETA Call: 6 Steps",
+    "items": ["Right doctor selection", "Patiently suno & acknowledge karo", "Sahi reasoning → confidence", "Doubts clear karo & reassure", "Proper & timely sampling", "Availability + follow-up"],
+    "trophy": "SUCCESS"
+  },
+  "s13": {
+    "lines": [{ "speaker": "mr", "text": "Ab samjha Sir — OJONETA special aur highly scientific kyun hai!", "expression": "lightbulb-smile" }]
+  },
+  "endCard": { "title": "OJONETA", "subtitle": "", "chips": ["Sahi Doctor", "Sahi Science", "6–7 Visits ka Sabr"] }
+}

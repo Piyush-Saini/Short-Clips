@@ -7,6 +7,8 @@
     "studio": "remotion studio",
     "render": "remotion render src/index.ts MythBusterManufacturer out/myth-buster-manufacturer.mp4 --codec=h264",
     "render:test": "remotion render src/index.ts MythBusterManufacturerTest out/test-myth-buster.mp4 --codec=h264",
+    "render:ojoneta": "remotion render src/index.ts OjonetaSuccessFormula out/ojoneta-success-formula.mp4 --codec=h264",
+    "render:ojoneta-test": "remotion render src/index.ts OjonetaSuccessFormulaTest out/test-ojoneta.mp4 --codec=h264",
     "stills": "node tools/stills.mjs",
     "typecheck": "tsc --noEmit"
   },

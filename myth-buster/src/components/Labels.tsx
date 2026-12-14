@@ -55,11 +55,11 @@ export const Magnifier: React.FC<{ size: number; rot?: number; glass?: boolean; 
 );
 
 // ------------------------------------------------------------------ StepLabel (morphs between steps)
-export const StepLabel: React.FC<{ steps: string[]; changes: number[]; t: number; hideAt: number }> = ({ steps, changes, t, hideAt }) => {
+export const StepLabel: React.FC<{ steps: string[]; changes: number[]; t: number; hideAt: number; texts?: string[] }> = ({ steps, changes, t, hideAt, texts }) => {
   if (t < changes[0] || t >= hideAt + 0.3) return null;
   let i = 0;
   for (let k = 0; k < changes.length; k++) if (t >= changes[k]) i = k;
-  const text = (n: number) => `STEP ${n + 1} · ${steps[n]}`;
+  const text = (n: number) => (texts ? texts[n] : `STEP ${n + 1} · ${steps[n]}`);
   const size = 40;
   const wOf = (n: number) => textWidth(text(n), size) + 130;
   const m = easeInOut(prog(t, changes[i], changes[i] + 0.4));
@@ -128,3 +128,8 @@ export const Pop: React.FC<{ t: number; start: number; children: React.ReactNode
   if (t < start) return null;
   return <div style={{ ...style, transform: `${style?.transform ?? ""} scale(${s})` }}>{children}</div>;
 };
+
+/** StepLabel with free text: "PART 1 · SAHI DOCTOR KAUN?" */
+export const ChapterLabel: React.FC<{ texts: string[]; changes: number[]; t: number; hideAt: number }> = ({ texts, changes, t, hideAt }) => (
+  <StepLabel steps={texts} texts={texts} changes={changes} t={t} hideAt={hideAt} />
+);

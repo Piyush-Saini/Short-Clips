@@ -35,3 +35,16 @@ export const checkAssets = async (paths: string[]) => {
   );
   return results.filter((p): p is string => p !== null);
 };
+
+// ---------------------------------------------------------------- OJONETA
+import type { OjEpisode } from "./episodes/types-ojoneta";
+const OJ_PNGS: Record<string, string[]> = {
+  vivek: ["frustrated", "listening", "confused", "hopeful", "amazed", "lightbulb-smile"],
+  manager: ["reassuring-smile", "explaining", "counting-on-fingers", "agreeing-nod", "confident"],
+  "glaucoma-doctor": ["curious", "interested", "concerned", "impressed", "smiling"],
+};
+export const ojOptionalAssets = (ep: OjEpisode, sfx: readonly string[]) => [
+  ep.logo, ...(ep.divisionLogo ? [ep.divisionLogo] : []), ep.music, ep.product.image,
+  ...sfx.map((f) => `sfx/${f}`),
+  ...Object.entries(OJ_PNGS).flatMap(([name, exprs]) => exprs.map((e) => `characters/${name}/${e}.png`)),
+];

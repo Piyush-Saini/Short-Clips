@@ -54,3 +54,26 @@ certificates so that Google Fonts can load: `REMOTION_CHROME=/path/to/chrome npm
 
 All the scenes and components are reused as they are. Rules for every episode: the proof is never shown to the viewer
 (only the doctor's reaction); no pack backs, no "Manufactured by" text and no episode numbers. Competitor names appear only as plain text.
+
+## OJONETA — Success Ka Formula (second video, same project)
+
+```bash
+npm run render:ojoneta-test   # S1–S4 -> out/test-ojoneta.mp4
+npm run render:ojoneta        # full  -> out/ojoneta-success-formula.mp4
+```
+
+| What | Where |
+|---|---|
+| On-screen text, chapters, product, steps, end card | `src/episodes/ojoneta-success-formula.json` |
+| Scene and beat times (absolute seconds, anchored to the voice-over) | `src/timings-ojoneta.ts` |
+| Scenes / sets / characters (Vivek, Manager, Glaucoma doctor) / components | `src/ojoneta/` |
+| Voice-over | `public/audio/ojoneta-success-formula.mp3` |
+
+The voice-over is narration and doesn't read the bubble lines aloud, so the beats are timed to what the narrator is
+saying, not scaled from a uniform grid. If you record a new take, re-time the beats in `timings-ojoneta.ts`
+and set `OJ_DESIGN_AUDIO` to the new length. Small length changes are scaled automatically.
+
+Optional assets (they're used when present, and the built-in drawing is used when not): `public/packs/ojoneta.png`,
+`public/music/warm-mentor.mp3` (volume 0.07), `public/characters/<vivek|manager|glaucoma-doctor>/<expression>.png` (expressions listed in `src/assets.ts`), and these SFX in
+`public/sfx/` (all `.mp3`): sad-trombone-soft, cafe-ambience, tick, slide-merge, bar-grow, alert-soft, ice-chime,
+fridge-close, trophy, lightbulb-pop (plus the shared stamp, whoosh, pop-small, typewriter-soft, ding).
