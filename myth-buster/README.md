@@ -1,7 +1,7 @@
 # Myth Buster — MR training series (Remotion)
 
 Vertical (1080x1920, 30 fps) training reels for Mankind MRs, made for WhatsApp. Each video busts **one doctor objection with evidence**.
-Video 1, "Manufacturer Ka Myth": `out/myth-buster-manufacturer.mp4` (80.6 s = 78.6 s voice-over + 2 s end-card hold).
+Video 1, "Manufacturer Ka Myth": `out/myth-buster-manufacturer.mp4` (82.1 s = 80.0 s voice-over + 2 s end-card hold).
 
 ## Render
 
@@ -20,7 +20,7 @@ certificates so that Google Fonts can load: `REMOTION_CHROME=/path/to/chrome npm
 | Path | What |
 |---|---|
 | `src/episodes/manufacturer-myth.json` | **all content**: titles, names, every bubble/thought line per scene, step labels, products, competitor, myth text, closing lines, stat, CTA, footer |
-| `src/timings.ts` | every scene start/end and beat, in seconds on an 84 s grid; scaled to the real audio length at render time |
+| `src/timings.ts` | every scene start/end and beat, in seconds, anchored to the moment the narrator says it (grid = the 80.04 s voice-over); scaled if the audio length changes |
 | `src/theme.ts` | colours, fonts, sizes, easing helpers. `src/brand.json` = logo colours (from `tools/sample_logo_colors.py`) |
 | `src/characters/` | `rig.tsx` (shared body: IK arms, blink, lip-sync) + `Characters.tsx` (Rahul, Suresh, Doctor, Receptionist, extra MRs) |
 | `src/components/` | TitleCard, NameTag, StepLabel, SpeechBubble/BubbleStack, ThoughtBubble, ClueBoard, EvidenceTag, ClockTimelapse, PackCard/Badge, PreservativeMeter, MythBubble, ShowcaseBox, Magnifier, RxPad, StatCounter, MythPopRow, EndCard, Footer |
@@ -43,8 +43,10 @@ certificates so that Google Fonts can load: `REMOTION_CHROME=/path/to/chrome npm
    - the lines in `chemist`, `waiting`, `pitch`, `objection` (+ `myth`, the bubble text), `turn`, `proof`, `prescription`
    - `products` (name, claims → badges, front image, band colour), `competitor` (company, brands)
    - `closing` (texts, highlighted words, stat), `endCard.cta`
-3. **Timing:** if the lines change a lot, adjust the beat times in `src/timings.ts`, on the 84 s grid. Keep one start time per line
-   (`s3.lines`, `s6.lines` …). Typing speeds up automatically when a line is long for its slot.
+3. **Timing:** the voice-over is narration, so anchor each scene and bubble to the moment the narrator says it: get word
+   timestamps (any Whisper transcription works), then write them into `src/timings.ts` and set `DESIGN_AUDIO` to the
+   voice-over length. Keep one start time per line (`s3.lines`, `s6.lines` …). Text types at 15 chars/s. A line too long
+   for its slot pops in whole and stays on screen rather than racing (`SIZE.typeCps` / `SIZE.maxTypeCps` in `theme.ts`).
    For a different timing per video, copy `DESIGN` into a second object and pick it by episode id in `makeTimings`.
 4. **Register it:** in `src/Root.tsx`, add `import genericMyth from "./episodes/generic-myth.json";` and add it to `EPISODES`.
    This creates the compositions `MythBusterGeneric` and `MythBusterGenericTest`.

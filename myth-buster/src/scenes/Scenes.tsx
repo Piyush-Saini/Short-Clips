@@ -4,12 +4,11 @@ import { useEpisode, useT } from "../context";
 import { Doctor, ExtraMR, Rahul, Receptionist, Suresh, type DoctorExpression, type RahulExpression, type SureshExpression } from "../characters/Characters";
 import { BubbleStack, dialogue, exprOf, isTalking, ThoughtBubble } from "../components/Bubbles";
 import { Magnifier, NameTag, TitleCard, Vignette } from "../components/Labels";
-import { Badge, ClueBoard, EvidenceTag, PackCard, PreservativeMeter, RxPad, StatCounter } from "../components/Evidence";
+import { Badge, ClueBoard, EvidenceTag, PackCard, PackFront, PreservativeMeter, RxPad, StatCounter } from "../components/Evidence";
 import { MythBubble, MythPopRow } from "../components/MythBubble";
-import { ShowcaseBox } from "../components/ShowcaseBox";
 import { ClockTimelapse, WallClock } from "../components/Clock";
 import { EndCard as EndCardView } from "../components/EndCard";
-import { C, FONT, W, clamp, easeInOut, easeOut, lerp, prog } from "../theme";
+import { C, FONT, W, backOut, clamp, easeInOut, easeOut, lerp, prog, rand } from "../theme";
 import { CabinBack, CabinDesk, Caption, ChemistBack, ChemistCounter, ClinicExterior, HookBackdrop, ReceptionDesk, ReceptionSet, StreetSet, WaitingSet } from "./Sets";
 import type { SceneKey } from "../timings";
 
@@ -264,25 +263,44 @@ export const ProofScene: React.FC = () => {
   const items = dialogue(ep.proof.lines, s.lines, s.end + 0.3);
   const doctorE: DoctorExpression = t >= s.doctor.convinced ? "convinced-smile" : t >= s.doctor.surprised ? "surprised" : t >= s.doctor.leanIn ? "leaning-in" : "skeptical";
   const lean = easeInOut(prog(t, s.doctor.leanIn, s.doctor.leanIn + 0.5)) * (1 - easeInOut(prog(t, s.doctor.surprised, s.doctor.surprised + 0.3)));
-  const open = prog(t, s.open, s.open + 0.5);
+  const rise = prog(t, s.open, s.open + 0.55);
   const glow = easeOut(prog(t, s.glow, s.glow + 0.7));
   const crack = prog(t, s.crack, s.crackEnd);
   const pop = prog(t, s.pop, s.pop + 0.45);
   const dS = 1.3 + 0.06 * lean;
+  // the pack Rahul holds up toward the doctor: the doctor reads its back, the viewer only ever sees its FRONT
+  const pack = ep.products.find((p) => p.name === ep.proof.pack) ?? ep.products[0];
+  const pw = 250;
+  const px = 490, py = lerp(1780, 1270, backOut(rise, 1.2)) + Math.sin(t * 2.2) * 4;
   return (
     <SceneFrame k="s9">
       <CabinBack dark={0.3} />
       <Doctor x={560} y={880 + 18 * lean} s={dS} expression={doctorE} lookX={0} />
-      {/* warm light on the doctor's face from the open box */}
-      <div style={{ position: "absolute", left: 560 - 260, top: 880 - 220, width: 520, height: 520, borderRadius: "50%", background: "radial-gradient(circle, rgba(255,196,120,0.45) 0%, rgba(244,162,97,0.15) 45%, rgba(244,162,97,0) 70%)", mixBlendMode: "soft-light", opacity: glow }} />
-      <div style={{ position: "absolute", left: 560 - 200, top: 880 - 160, width: 400, height: 400, borderRadius: "50%", background: "radial-gradient(circle, rgba(255,214,150,0.14) 0%, rgba(255,214,150,0) 70%)", opacity: glow }} />
+      {/* soft warm light on the doctor's face while he reads */}
+      <div style={{ position: "absolute", left: 560 - 240, top: 880 - 200, width: 480, height: 480, borderRadius: "50%", background: "radial-gradient(circle, rgba(255,196,120,0.35) 0%, rgba(244,162,97,0.12) 45%, rgba(244,162,97,0) 70%)", mixBlendMode: "soft-light", opacity: glow }} />
       <CabinDesk x={0} y={1180} pad={false} />
-      <ShowcaseBox cx={600} baseY={1340} w={440} open={open} glow={glow} t={t} />
-      <Vignette amount={0.75} spot={[580, 900]} spotR={620} />
+      <Vignette amount={0.75} spot={[540, 1000]} spotR={680} />
+      {/* evidence glow behind the pack */}
+      {glow > 0 && (
+        <div style={{ position: "absolute", left: px - 260, top: py - 300, width: 520, height: 600, borderRadius: "50%", background: "radial-gradient(ellipse, rgba(255,214,140,0.55) 0%, rgba(244,162,97,0.22) 40%, rgba(244,162,97,0) 70%)", opacity: glow, mixBlendMode: "screen" }} />
+      )}
+      <svg width={1080} height={1920} style={{ position: "absolute", left: 0, top: 0 }}>
+        {glow > 0 && Array.from({ length: 12 }, (_, i) => {
+          const life = 2.2;
+          const ph = ((t + rand(i) * life) % life) / life;
+          return <circle key={i} cx={px + (rand(i + 5) - 0.5) * 300 + Math.sin(t * 2 + i) * 12} cy={py - 120 - ph * 260} r={3 + rand(i + 9) * 5} fill="#FFE3A8" opacity={glow * Math.sin(ph * Math.PI) * 0.85} />;
+        })}
+      </svg>
+      {rise > 0 && (
+        <div style={{ position: "absolute", left: px - pw / 2, top: py - pw * 0.65, transform: "rotate(-4deg)", filter: "drop-shadow(0 16px 22px rgba(0,0,0,0.45))" }}>
+          <PackFront pack={pack} w={pw} />
+        </div>
+      )}
       <MythBubble id="obj" x={560} y={560} r={175} text={ep.objection.myth} t={t} inflate={1} crack={crack} pop={pop} fontSize={40} />
-      {/* Rahul from behind (over-the-shoulder) */}
-      <Rahul x={170} y={1500} s={1.7} view="back" expression="calm-confident" pose="standing" handR={[98, 325]} handL={[-98, 325]} />
-      <BubbleStack items={items} t={t} baseY={1290} targets={{ mr: [190, 1390] }} sides={{ mr: "left" }} />
+      {/* Rahul from behind (over-the-shoulder), his hand holding the pack */}
+      <Rahul x={190} y={1480} s={1.6} view="back" expression="calm-confident" pose="standing"
+        handR={rise > 0 ? [(px - 70 - 190) / 1.6, (py + pw * 0.45 - 1480) / 1.6] : [98, 325]} handL={[-98, 325]} />
+      <BubbleStack items={items} t={t} baseY={1240} targets={{ mr: [190, 1380] }} sides={{ mr: "left" }} />
     </SceneFrame>
   );
 };

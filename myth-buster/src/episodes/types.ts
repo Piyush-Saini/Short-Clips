@@ -25,7 +25,7 @@ export type Episode = {
   pitch: { lines: Line[]; meterLabel: string };
   objection: { lines: Line[]; myth: string };
   turn: { lines: Line[] };
-  proof: { lines: Line[] };
+  proof: { pack: string; lines: Line[] }; // pack = product (by name) Rahul shows the doctor; the viewer sees only its FRONT
   prescription: { lines: Line[]; rxHeader: string; rxProduct: string };
   closing: { texts: string[]; highlight: string[]; myths: string[]; stat: { value: number; suffix: string; text: string } };
   products: Pack[];

@@ -66,6 +66,7 @@
   },
 
   "proof": {
+    "pack": "Mahaflox-D",
     "lines": [{ "speaker": "mr", "text": "See, Sir!", "expression": "calm-confident" }]
   },
 

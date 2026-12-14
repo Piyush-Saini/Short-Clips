@@ -19,19 +19,25 @@ export const textWidth = (s: string, size: number) => {
 };
 
 // ------------------------------------------------------------------ dialogue timing
-export type DItem = { line: Line; start: number; typeEnd: number; end: number };
+export type DItem = { line: Line; start: number; typeEnd: number; talkEnd: number; end: number };
 
-/** turns lines + start times into items; typing runs at ≥24 chars/s and speeds up to finish before the next line */
+/**
+ * Turns lines + start times into items. Text types at SIZE.typeCps (15 chars/s). A line may keep typing until the
+ * bubble that will push it off screen (two lines later) arrives. If even that is too short to type calmly
+ * (> SIZE.maxTypeCps), the whole line pops in at once and simply stays readable, instead of racing.
+ */
 export const dialogue = (lines: Line[], starts: number[], end: number): DItem[] =>
   lines.map((line, i) => {
     const start = starts[i];
-    const next = i + 1 < starts.length ? starts[i + 1] : end;
+    const cap = i + 2 < starts.length ? starts[i + 2] - 0.6 - start : end - 0.3 - start;
     const natural = line.text.length / SIZE.typeCps;
-    const typeEnd = start + 0.12 + Math.min(natural, Math.max(0.3, next - start - 0.3));
-    return { line, start, typeEnd, end };
+    const fits = natural <= cap;
+    const calm = line.text.length / Math.max(0.1, cap) <= SIZE.maxTypeCps;
+    const dur = fits ? natural : calm ? cap : 0.35;
+    return { line, start, typeEnd: start + 0.12 + dur, talkEnd: start + 0.12 + Math.min(natural, Math.max(0.6, cap)), end };
   });
 
-export const isTalking = (items: DItem[], t: number, who: Speaker) => items.some((d) => d.line.speaker === who && t >= d.start + 0.1 && t < d.typeEnd);
+export const isTalking = (items: DItem[], t: number, who: Speaker) => items.some((d) => d.line.speaker === who && t >= d.start + 0.1 && t < d.talkEnd);
 /** expression of the latest started line of this speaker (from the JSON), else fallback */
 export const exprOf = <E extends string>(items: DItem[], t: number, who: Speaker, fallback: E): E => {
   let e: string | undefined;

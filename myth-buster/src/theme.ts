@@ -48,7 +48,8 @@ export const SIZE = {
   bubbleMaxChars: 32,
   footer: 30,
   footerStrip: 52,
-  typeCps: 24, // typewriter speed (chars per second)
+  typeCps: 15, // typewriter speed (chars per second)
+  maxTypeCps: 22, // faster than this, a line pops in whole instead of typing
 };
 
 // ---------------------------------------------------------------- helpers (all in seconds)
