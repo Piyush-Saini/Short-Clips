@@ -1,0 +1,105 @@
+{
+  "id": "manufacturer-myth",
+  "compositionId": "MythBusterManufacturer",
+  "seriesTitle": "MYTH BUSTER",
+  "videoTitle": "Manufacturer Ka Myth",
+  "audio": "audio/myth-buster-manufacturer.mp3",
+  "music": "music/detective-light.mp3",
+  "logo": "brand/logo.png",
+  "divisionLogo": "brand/division-logo.png",
+  "footer": "For internal training only",
+
+  "characters": {
+    "mr": { "name": "Rahul", "tag": "Rahul · MR" },
+    "chemist": { "name": "Suresh Bhaiya", "shop": "Suresh Medical Store" },
+    "doctor": { "name": "Doctor" },
+    "receptionist": { "name": "Receptionist" }
+  },
+
+  "steps": ["RCPA", "ANALYSE", "PITCH", "OBJECTION", "EVIDENCE"],
+
+  "hook": { "stamp": "NO", "myth": "MYTH?" },
+
+  "chemist": {
+    "lines": [
+      { "speaker": "mr", "text": "Namaste Suresh Bhaiya!", "expression": "namaste" },
+      { "speaker": "chemist", "text": "Namaste namaste! Kaise ho, Rahul?", "expression": "namaste" },
+      { "speaker": "mr", "text": "Bhaiya, 5 minute milenge?", "expression": "smile" },
+      { "speaker": "chemist", "text": "Haan, batao.", "expression": "friendly" },
+      { "speaker": "mr", "text": "Doctor Sahab post-surgery mein Moxifloxacin aur Sodium Hyaluronate mein kaunse brands likhte hain?", "expression": "neutral" },
+      { "speaker": "chemist", "text": "Milflodex aur Soha — sabse zyada!", "expression": "explaining" },
+      { "speaker": "mr", "text": "Thank you, Bhaiya!", "expression": "smile" }
+    ],
+    "evidence": ["EVIDENCE #1", "EVIDENCE #2"]
+  },
+
+  "waiting": {
+    "thoughts": ["Dono products Sun Pharma ke…", "Major business inhi ka.", "Pata karna padega — aisa kyun?"],
+    "clockCaption": "15 min baad…",
+    "receptionistLine": { "speaker": "receptionist", "text": "Rahul ji, aapki baari!", "expression": "friendly" }
+  },
+
+  "pitch": {
+    "lines": [
+      { "speaker": "mr", "text": "Good morning, Sir.", "expression": "smile" },
+      { "speaker": "doctor", "text": "Good morning, Rahul.", "expression": "neutral" },
+      { "speaker": "mr", "text": "Sir, post-surgery patients ke liye Mankind ka portfolio — jo preservative burden kam karta hai.", "expression": "smile" },
+      { "speaker": "doctor", "text": "Kaise?", "expression": "curious" }
+    ],
+    "meterLabel": "Preservative burden"
+  },
+
+  "objection": {
+    "lines": [
+      { "speaker": "doctor", "text": "Rahul, wo sab theek hai… par tumhare products ka manufacturer zyada trustworthy nahi.", "expression": "skeptical" },
+      { "speaker": "doctor", "text": "Main sirf self-manufactured products hi prescribe karta hun.", "expression": "skeptical" }
+    ],
+    "myth": "Self-manufactured = Trustworthy"
+  },
+
+  "turn": {
+    "lines": [
+      { "speaker": "mr", "text": "Sir, shayad kuch miscommunication hai… aapke brand ka manufacturer bhi wahi hai jo hamara!", "expression": "calm-confident" },
+      { "speaker": "doctor", "text": "Are you sure?!", "expression": "surprised" },
+      { "speaker": "mr", "text": "Let me show you, Sir.", "expression": "calm-confident" }
+    ]
+  },
+
+  "proof": {
+    "lines": [{ "speaker": "mr", "text": "See, Sir!", "expression": "calm-confident" }]
+  },
+
+  "prescription": {
+    "lines": [
+      { "speaker": "doctor", "text": "Thank you for sharing this, Rahul.", "expression": "convinced-smile" },
+      { "speaker": "doctor", "text": "Let's begin with Mahaflox-D in post-op… baaki products bhi consider karenge.", "expression": "writing" }
+    ],
+    "rxHeader": "Rx",
+    "rxProduct": "Mahaflox-D"
+  },
+
+  "closing": {
+    "texts": ["Kai baar myth = competitor ka banaya bubble", "Argument se nahi — SABOOT se phodo"],
+    "highlight": ["myth", "SABOOT"],
+    "myths": ["MYTH", "MYTH", "MYTH", "MYTH"],
+    "stat": { "value": 60, "suffix": "%+", "text": "companies ki manufacturing same manufacturers ke paas hoti hai" }
+  },
+
+  "products": [
+    { "name": "Lubimoist", "claims": ["100% Preservative-Free", "Natural Source"], "image": "packs/lubimoist.png", "band": "#0A94D6" },
+    { "name": "Mahaflox-D", "claims": ["BAK-Free"], "image": "packs/mahaflox-d.png", "band": "#13A89E" }
+  ],
+
+  "competitor": {
+    "company": "SUN PHARMA",
+    "brands": [
+      { "name": "Milflodex", "molecule": "Moxifloxacin", "image": "packs/milflodex.png", "band": "#E76F51" },
+      { "name": "Soha", "molecule": "Sodium Hyaluronate", "image": "packs/soha.png", "band": "#8E7DBE" }
+    ]
+  },
+
+  "endCard": {
+    "recap": ["RCPA", "Analyse", "Pitch", "Objection", "Evidence"],
+    "cta": "Agla myth aapke clinic mein hai. Saboot taiyaar rakho."
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "myth-buster",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Myth Buster — a reusable Remotion series for Mankind MR training",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render src/index.ts MythBusterManufacturer out/myth-buster-manufacturer.mp4 --codec=h264",
+    "render:test": "remotion render src/index.ts MythBusterManufacturerTest out/test-myth-buster.mp4 --codec=h264",
+    "stills": "node tools/stills.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/bundler": "^4.0.548",
+    "@remotion/cli": "^4.0.548",
+    "@remotion/google-fonts": "^4.0.548",
+    "@remotion/media-utils": "^4.0.548",
+    "@remotion/renderer": "^4.0.548",
+    "@types/react": "^19.3.3",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "remotion": "^4.0.548",
+    "typescript": "^5.6.0"
+  }
+}
