@@ -94,7 +94,7 @@ export const DoctorFunnel: React.FC<{ x: number; y: number; start: number; fade:
 };
 
 // ------------------------------------------------------------------ Checklist icons
-const Icon: React.FC<{ k: string; color?: string }> = ({ k, color = C.primary }) => {
+export const Icon: React.FC<{ k: string; color?: string }> = ({ k, color = C.primary }) => {
   const s = { stroke: color, strokeWidth: 6, fill: "none", strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
   return (
     <svg width={62} height={62} viewBox="0 0 62 62">

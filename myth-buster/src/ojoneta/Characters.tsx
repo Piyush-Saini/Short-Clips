@@ -31,6 +31,15 @@ export const Notebook: React.FC = () => (
     {[-30, -12, 6, 24].map((y) => <line key={y} x1={-32} y1={y} x2={34} y2={y} stroke="#C9D3DF" strokeWidth={3} />)}
   </g>
 );
+/** office bag hanging from the hand */
+export const Bag: React.FC = () => (
+  <g>
+    <path d="M -22 -4 Q -22 -26 0 -26 Q 22 -26 22 -4" stroke="#3B2A1E" strokeWidth={7} fill="none" />
+    <rect x={-74} y={-6} width={148} height={104} rx={14} fill="#5A3E2B" />
+    <rect x={-74} y={-6} width={148} height={30} rx={12} fill="#6E4C35" />
+    <rect x={-12} y={16} width={24} height={16} rx={4} fill="#C9A877" />
+  </g>
+);
 export const Pen: React.FC = () => <g transform="rotate(35)"><rect x={-4} y={-50} width={8} height={54} rx={3} fill="#0B2545" /></g>;
 
 /** front view of a scooter; drawn over the rider's legs (local rig coordinates) */
@@ -54,7 +63,7 @@ const ScooterFront: React.FC<{ skin: string }> = ({ skin }) => (
 );
 
 // ------------------------------------------------------------------ VIVEK (MR)
-export type VivekExpression = "frustrated" | "listening" | "confused" | "hopeful" | "amazed" | "lightbulb-smile";
+export type VivekExpression = "frustrated" | "sheepish" | "listening" | "confused" | "hopeful" | "amazed" | "lightbulb-smile";
 export type VivekPose = "standing" | "walking" | "on-bike" | "holding-tablet" | "taking-notes" | "sitting";
 const VIVEK: Look = {
   skin: "#BE8460", skinShade: "#9C6643", hair: "#141010", hairStyle: "wavy",
@@ -62,6 +71,7 @@ const VIVEK: Look = {
 };
 const VIVEK_FACE: Record<VivekExpression, Face> = {
   frustrated: { brows: "frown", eyes: "narrow", mouth: "flat" },
+  sheepish: { brows: "soft", eyes: "narrow", mouth: "smirk" },
   listening: { brows: "soft", eyes: "open", mouth: "neutral" },
   confused: { brows: "skeptic", eyes: "open", mouth: "o" },
   hopeful: { brows: "soft", eyes: "open", mouth: "smile" },
@@ -80,6 +90,7 @@ export const Vivek: React.FC<Base & { expression: VivekExpression; pose: VivekPo
   const e = p.expression;
   const free = pose === "standing" || pose === "walking";
   if (e === "frustrated" && free) arms = { L: [-98, 325], R: [36, -34] };
+  if (e === "sheepish" && free) arms = { L: [-98, 325], R: [52, -48] };
   if (e === "confused" && free) arms = { L: [-98, 325], R: [70, -62] };
   if (e === "hopeful" && free) arms = { L: [-8, 214], R: [8, 214], palmsTogether: true };
   if (e === "amazed" && free) arms = { L: [-118, 196], R: [118, 196] };
@@ -116,19 +127,20 @@ export const Vivek: React.FC<Base & { expression: VivekExpression; pose: VivekPo
 };
 
 // ------------------------------------------------------------------ MANAGER
-export type ManagerExpression = "reassuring-smile" | "explaining" | "counting-on-fingers" | "agreeing-nod" | "confident";
+export type ManagerExpression = "concerned" | "reassuring-smile" | "explaining" | "counting-on-fingers" | "agreeing-nod" | "confident";
 const MANAGER: Look = {
   skin: "#B57A55", skinShade: "#93603E", hair: "#1E1A17", hairStyle: "temples", build: 1.08,
   shirt: "#BFD7EE", shirtShade: "#93B4D4", sleeves: "full", trousers: "#2A3550", shoes: "#151515",
 };
 const MANAGER_FACE: Record<ManagerExpression, Face> = {
+  concerned: { brows: "frown", eyes: "open", mouth: "flat" },
   "reassuring-smile": { brows: "soft", eyes: "open", mouth: "smile" },
   explaining: { brows: "up", eyes: "open", mouth: "smile" },
   "counting-on-fingers": { brows: "neutral", eyes: "open", mouth: "smile" },
   "agreeing-nod": { brows: "soft", eyes: "happy", mouth: "smile" },
   confident: { brows: "soft", eyes: "open", mouth: "smirk" },
 };
-export const Manager: React.FC<Base & { expression: ManagerExpression; count?: number; walkPhase?: number; walking?: boolean }> = (p) => {
+export const Manager: React.FC<Base & { expression: ManagerExpression; count?: number; walkPhase?: number; walking?: boolean; holding?: "tablet" | "bag" }> = (p) => {
   const t = useT();
   const e = p.expression;
   let arms: Arms =
@@ -140,6 +152,8 @@ export const Manager: React.FC<Base & { expression: ManagerExpression; count?: n
     const sw = Math.sin(p.walkPhase ?? 0) * 26;
     arms = { L: [-96 + sw * 0.4, 322], R: [96 - sw * 0.4, 322] };
   }
+  if (p.holding === "tablet" && !p.walking) arms = { ...arms, L: [-40, 250], R: [40, 250] };
+  if (p.holding === "bag") arms = { ...arms, R: [104, 330] };
   if (p.handL) arms.L = p.handL;
   if (p.handR) arms.R = p.handR;
   const nod = e === "agreeing-nod" ? Math.max(0, Math.sin(t * 7)) * 6 : 0;
@@ -173,6 +187,7 @@ export const Manager: React.FC<Base & { expression: ManagerExpression; count?: n
           t={t} seed={61} look={MANAGER} face={MANAGER_FACE[e]} arms={arms} talking={p.talking} lookX={p.lookX}
           legs={p.walking ? "walk" : "stand"} walkPhase={p.walkPhase} headDY={nod}
           sleeveColor="#1F2F55" sleeveShade="#15223F" torsoOverlay={blazer} headOverlay={face}
+          inHandR={p.holding === "tablet" ? <Tablet /> : p.holding === "bag" ? <Bag /> : undefined}
         />
       </Placed>
     </Png>

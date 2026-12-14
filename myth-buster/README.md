@@ -55,25 +55,31 @@ certificates so that Google Fonts can load: `REMOTION_CHROME=/path/to/chrome npm
 All the scenes and components are reused as they are. Rules for every episode: the proof is never shown to the viewer
 (only the doctor's reaction); no pack backs, no "Manufactured by" text and no episode numbers. Competitor names appear only as plain text.
 
-## OJONETA — Success Ka Formula (second video, same project)
+## OJONETA (two parts, same project)
 
 ```bash
-npm run render:ojoneta-test   # S1–S4 -> out/test-ojoneta.mp4
-npm run render:ojoneta        # full  -> out/ojoneta-success-formula.mp4
+npm run render:ojoneta1   # OjonetaPart1 -> out/ojoneta-part1.mp4  (Sahi Doctor Kaun?, ends on "To Be Continued…")
+npm run render:ojoneta2   # OjonetaPart2 -> out/ojoneta-part2.mp4  (Doctor Ke Chamber Mein, ends on the end card)
 ```
 
-| What | Where |
-|---|---|
-| On-screen text, chapters, product, steps, end card | `src/episodes/ojoneta-success-formula.json` |
-| Scene and beat times (absolute seconds, anchored to the voice-over) | `src/timings-ojoneta.ts` |
-| Scenes / sets / characters (Vivek, Manager, Glaucoma doctor) / components | `src/ojoneta/` |
-| Voice-over | `public/audio/ojoneta-success-formula.mp3` |
+| What | Part 1 | Part 2 |
+|---|---|---|
+| On-screen text | `src/episodes/ojoneta-part1.json` | `src/episodes/ojoneta-part2.json` |
+| Scene and beat times (seconds, anchored to the voice-over) | `src/timings-ojoneta-part1.ts` | `src/timings-ojoneta-part2.ts` |
+| Scenes | `src/ojoneta/ScenesPart1.tsx` | `src/ojoneta/ScenesPart2.tsx` |
+| Voice-over | `public/audio/ojoneta-part1.mp3` | `public/audio/ojoneta-part2.mp3` |
 
-The voice-over is narration and doesn't read the bubble lines aloud, so the beats are timed to what the narrator is
-saying, not scaled from a uniform grid. If you record a new take, re-time the beats in `timings-ojoneta.ts`
-and set `OJ_DESIGN_AUDIO` to the new length. Small length changes are scaled automatically.
+Shared: characters (Vivek, Manager, Glaucoma doctor) in `src/ojoneta/Characters.tsx`, components in
+`src/ojoneta/Components.tsx` + `ComponentsParts.tsx` (tablet, Rx chart, clinic map, recap strip, To Be Continued),
+sets in `src/ojoneta/Sets.tsx`, and the video wiring (SFX cue sheets, chapter label, logo, footer) in `src/ojoneta/Video.tsx`.
+
+The voice-overs are narration and don't read the bubble lines aloud, so the beats are timed to what the narrator is
+saying (the anchor phrase is noted next to each scene). If you record a new take, re-time the beats and set
+`OJ1_DESIGN_AUDIO` / `OJ2_DESIGN_AUDIO` to the new length. Small length changes are scaled automatically.
+The doctor's desk deliberately has no sample boxes on it: competitor names appear only as text in bubbles.
 
 Optional assets (they're used when present, and the built-in drawing is used when not): `public/packs/ojoneta.png`,
-`public/music/warm-mentor.mp3` (volume 0.07), `public/characters/<vivek|manager|glaucoma-doctor>/<expression>.png` (expressions listed in `src/assets.ts`), and these SFX in
-`public/sfx/` (all `.mp3`): sad-trombone-soft, cafe-ambience, tick, slide-merge, bar-grow, alert-soft, ice-chime,
-fridge-close, trophy, lightbulb-pop (plus the shared stamp, whoosh, pop-small, typewriter-soft, ding).
+`public/music/warm-mentor.mp3` (volume 0.07), `public/characters/<vivek|manager|glaucoma-doctor>/<expression>.png`
+(expressions listed in `src/assets.ts`), and these SFX in `public/sfx/` (all `.mp3`): film-reel, sad-trombone-soft, tick,
+slide-merge, bar-grow, alert-soft, ice-chime, fridge-close, trophy, lightbulb-pop (plus the shared stamp, whoosh, pop-small,
+typewriter-soft, ding).

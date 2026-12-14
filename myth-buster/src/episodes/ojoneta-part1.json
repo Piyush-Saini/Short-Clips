@@ -1,0 +1,139 @@
+{
+  "id": "ojoneta-part1",
+  "compositionId": "OjonetaPart1",
+  "title": "OJONETA · Part 1 — Sahi Doctor Kaun?",
+  "audio": "audio/ojoneta-part1.mp3",
+  "music": "music/warm-mentor.mp3",
+  "logo": "brand/logo.png",
+  "divisionLogo": "brand/division-logo.png",
+  "footer": "For internal training only",
+  "characters": {
+    "mr": {
+      "name": "Vivek",
+      "tag": "Vivek · MR"
+    },
+    "manager": {
+      "name": "Manager",
+      "tag": "Manager"
+    },
+    "doctor": {
+      "name": "Doctor",
+      "clinic": "Glaucoma Clinic"
+    }
+  },
+  "chapters": [
+    "SAHI DOCTOR KAUN?"
+  ],
+  "titleCard": {
+    "series": "OJONETA · Part 1",
+    "title": "Sahi Doctor Kaun?"
+  },
+  "product": {
+    "name": "OJONETA",
+    "molecule": "Latanoprost + Netarsudil FDC",
+    "image": "packs/ojoneta.png",
+    "band": "#13A89E",
+    "badges": [
+      "Highly Specific",
+      "Science-Oriented"
+    ],
+    "uses": [
+      "Add-on",
+      "Switch"
+    ]
+  },
+  "s1": {
+    "lines": [
+      {
+        "speaker": "manager",
+        "text": "Vivek, tumhari OJONETA prescriptions kam ho gayi hain.",
+        "expression": "concerned"
+      },
+      {
+        "speaker": "mr",
+        "text": "Ji Sir…",
+        "expression": "sheepish"
+      }
+    ],
+    "chartLabel": "OJONETA Rx"
+  },
+  "s2": {
+    "lines": [
+      {
+        "speaker": "manager",
+        "text": "Problem product mein nahi — doctor selection mein hai.",
+        "expression": "explaining"
+      }
+    ],
+    "legend": "Specialist ✓"
+  },
+  "s3": {
+    "lines": [
+      {
+        "speaker": "manager",
+        "text": "Har ophthalmologist ko pitch nahi karna. Pehle check karo — specialist hai ya nahi?",
+        "expression": "explaining"
+      }
+    ],
+    "card": "OJONETA har doctor nahi likhta — sirf specialised doctors"
+  },
+  "profile": {
+    "title": "Ideal OJONETA Doctor",
+    "rows": [
+      {
+        "text": "Aggressive Target IOP",
+        "sub": "eye pressure kaafi neeche",
+        "icon": "gauge"
+      },
+      {
+        "text": "Glaucoma specialist — 2nd line & above",
+        "sub": "",
+        "icon": "eye"
+      },
+      {
+        "text": "Rx mein har molecule — especially Latanoprost & Netarsudil",
+        "sub": "",
+        "icon": "rx"
+      },
+      {
+        "text": "Strong glaucoma OPD follow-up + counselling",
+        "sub": "",
+        "icon": "people"
+      },
+      {
+        "text": "RCPA data + sample utilisation",
+        "sub": "",
+        "icon": "chart"
+      },
+      {
+        "text": "6–7 visits se pehle NO conclusion",
+        "sub": "",
+        "icon": "calendar"
+      }
+    ],
+    "stamp": "SABSE ZAROORI",
+    "trophy": "SUCCESS"
+  },
+  "s5": {
+    "lines": [
+      {
+        "speaker": "mr",
+        "text": "Ohh, theek hai Sir!",
+        "expression": "hopeful"
+      }
+    ]
+  },
+  "s6": {
+    "lines": [
+      {
+        "speaker": "manager",
+        "text": "Chalo… main dikhata hoon.",
+        "expression": "confident"
+      }
+    ]
+  },
+  "tbc": {
+    "title": "TO BE CONTINUED…",
+    "teaser": "Part 2: Doctor Ke Chamber Mein"
+  }
+}

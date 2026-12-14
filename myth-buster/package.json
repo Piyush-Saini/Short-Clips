@@ -2,15 +2,15 @@
   "name": "myth-buster",
   "version": "1.0.0",
   "private": true,
-  "description": "Myth Buster — a reusable Remotion series for Mankind MR training",
+  "description": "Myth Buster \u2014 a reusable Remotion series for Mankind MR training",
   "scripts": {
     "studio": "remotion studio",
     "render": "remotion render src/index.ts MythBusterManufacturer out/myth-buster-manufacturer.mp4 --codec=h264",
     "render:test": "remotion render src/index.ts MythBusterManufacturerTest out/test-myth-buster.mp4 --codec=h264",
-    "render:ojoneta": "remotion render src/index.ts OjonetaSuccessFormula out/ojoneta-success-formula.mp4 --codec=h264",
-    "render:ojoneta-test": "remotion render src/index.ts OjonetaSuccessFormulaTest out/test-ojoneta.mp4 --codec=h264",
     "stills": "node tools/stills.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "render:ojoneta1": "remotion render src/index.ts OjonetaPart1 out/ojoneta-part1.mp4 --codec=h264",
+    "render:ojoneta2": "remotion render src/index.ts OjonetaPart2 out/ojoneta-part2.mp4 --codec=h264"
   },
   "dependencies": {
     "@remotion/bundler": "^4.0.548",

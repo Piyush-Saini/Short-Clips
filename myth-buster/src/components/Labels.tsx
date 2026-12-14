@@ -6,7 +6,7 @@ import { C, FONT, SIZE, W, backOut, clamp, easeInOut, easeOut, prog } from "../t
 import { textWidth } from "./Bubbles";
 
 // ------------------------------------------------------------------ TitleCard
-export const TitleCard: React.FC<{ series: string; title: string; start: number; t: number; y?: number }> = ({ series, title, start, t, y = 1180 }) => {
+export const TitleCard: React.FC<{ series: string; title: string; start: number; t: number; y?: number; seriesSize?: number }> = ({ series, title, start, t, y = 1180, seriesSize = 132 }) => {
   if (t < start) return null;
   const s = t - start;
   const stamp = prog(s, 0, 0.22);
@@ -17,13 +17,13 @@ export const TitleCard: React.FC<{ series: string; title: string; start: number;
     <div style={{ position: "absolute", left: 0, top: y, width: SIZE.W, textAlign: "center", transform: `translateX(${shake}px)` }}>
       <div style={{ display: "inline-block", transform: `scale(${scale}) rotate(-5deg)`, opacity: clamp(stamp * 4) }}>
         <div style={{
-          fontFamily: FONT, fontWeight: 800, fontSize: 132, letterSpacing: 4, color: C.white, background: C.red, padding: "6px 40px 0",
+          fontFamily: FONT, fontWeight: 800, fontSize: seriesSize, letterSpacing: 4, whiteSpace: "nowrap", color: C.white, background: C.red, padding: "6px 40px 0",
           border: `8px solid ${C.white}`, borderRadius: 22, boxShadow: `0 0 0 8px ${C.red}, 0 18px 40px rgba(0,0,0,0.45)`, lineHeight: 1.15,
         }}>{series}</div>
       </div>
       <div style={{
         marginTop: 46, fontFamily: FONT, fontWeight: W.heading, fontSize: 76, color: C.white, opacity: sub,
-        transform: `translateY(${(1 - sub) * 70}px)`, textShadow: "0 6px 18px rgba(0,0,0,0.6)",
+        transform: `translateY(${(1 - sub) * 70}px)`, textShadow: "0 6px 18px rgba(0,0,0,0.6)", whiteSpace: "pre-line", lineHeight: 1.2,
       }}>{title}</div>
     </div>
   );

@@ -37,13 +37,12 @@ export const checkAssets = async (paths: string[]) => {
 };
 
 // ---------------------------------------------------------------- OJONETA
-import type { OjEpisode } from "./episodes/types-ojoneta";
 const OJ_PNGS: Record<string, string[]> = {
-  vivek: ["frustrated", "listening", "confused", "hopeful", "amazed", "lightbulb-smile"],
-  manager: ["reassuring-smile", "explaining", "counting-on-fingers", "agreeing-nod", "confident"],
+  vivek: ["frustrated", "sheepish", "listening", "confused", "hopeful", "amazed", "lightbulb-smile"],
+  manager: ["concerned", "reassuring-smile", "explaining", "counting-on-fingers", "agreeing-nod", "confident"],
   "glaucoma-doctor": ["curious", "interested", "concerned", "impressed", "smiling"],
 };
-export const ojOptionalAssets = (ep: OjEpisode, sfx: readonly string[]) => [
+export const ojOptionalAssets = (ep: { logo: string; divisionLogo?: string; music: string; product: { image: string } }, sfx: readonly string[]) => [
   ep.logo, ...(ep.divisionLogo ? [ep.divisionLogo] : []), ep.music, ep.product.image,
   ...sfx.map((f) => `sfx/${f}`),
   ...Object.entries(OJ_PNGS).flatMap(([name, exprs]) => exprs.map((e) => `characters/${name}/${e}.png`)),
