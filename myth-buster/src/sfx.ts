@@ -59,6 +59,5 @@ export const cueSheet = (T: Timings, ep: Episode): Cue[] => {
   add("ding.mp3", T.s10.tick, 0.25);
   // S11
   T.s11.pops.forEach((at) => add("bubble-pop.mp3", at, 0.35));
-  add("counter-tick.mp3", T.s11.stat, 0.3, T.s11.statEnd - T.s11.stat, true);
   return cues;
 };

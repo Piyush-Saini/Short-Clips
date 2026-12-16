@@ -4,7 +4,7 @@ import { useEpisode, useT } from "../context";
 import { Doctor, ExtraMR, Rahul, Receptionist, Suresh, type DoctorExpression, type RahulExpression, type SureshExpression } from "../characters/Characters";
 import { BubbleStack, dialogue, exprOf, isTalking, ThoughtBubble } from "../components/Bubbles";
 import { Magnifier, NameTag, TitleCard, Vignette } from "../components/Labels";
-import { Badge, ClueBoard, EvidenceTag, PackCard, PackFront, PreservativeMeter, RxPad, StatCounter } from "../components/Evidence";
+import { Badge, ClueBoard, EvidenceTag, PackCard, PackFront, PreservativeMeter, RxPad } from "../components/Evidence";
 import { MythBubble, MythPopRow } from "../components/MythBubble";
 import { ClockTimelapse, WallClock } from "../components/Clock";
 import { EndCard as EndCardView } from "../components/EndCard";
@@ -345,8 +345,8 @@ export const ClosingScene: React.FC = () => {
       mrot = lerp(-20, m.x < 540 ? -60 : 20, go);
     }
   });
-  const textIdx = t >= s.stat - 0.2 ? -1 : t >= s.texts[1] ? 1 : t >= s.texts[0] ? 0 : -1;
-  const ta = textIdx >= 0 ? easeOut(prog(t, s.texts[textIdx], s.texts[textIdx] + 0.4)) * (1 - prog(t, s.stat - 0.4, s.stat - 0.2)) : 0;
+  const textIdx = t >= s.texts[1] ? 1 : t >= s.texts[0] ? 0 : -1;
+  const ta = textIdx >= 0 ? easeOut(prog(t, s.texts[textIdx], s.texts[textIdx] + 0.4)) : 0;
   const allPopped = t > s.pops[3] + 0.5;
   // hand follows the magnifier, within reach
   const handR: [number, number] = [clamp((mx - 540) / 0.85 + 20, 30, 200), clamp((my - 1060) / 0.85 + 40, -40, 320)];
@@ -360,10 +360,6 @@ export const ClosingScene: React.FC = () => {
         <Magnifier size={170} />
       </div>
       {textIdx >= 0 && <Caption text={ep.closing.texts[textIdx]} y={300} opacity={ta} highlight={ep.closing.highlight} size={60} />}
-      {t >= s.stat - 0.2 && (
-        <div style={{ position: "absolute", left: 50, right: 50, top: 250, height: 470, background: "rgba(255,255,255,0.92)", borderRadius: 36, boxShadow: `0 12px 28px ${C.shadow}`, opacity: easeOut(prog(t, s.stat - 0.2, s.stat + 0.1)) }} />
-      )}
-      <StatCounter value={ep.closing.stat.value} suffix={ep.closing.stat.suffix} text={ep.closing.stat.text} start={s.stat} end={s.statEnd} textAt={s.statText} t={t} y={285} />
     </SceneFrame>
   );
 };

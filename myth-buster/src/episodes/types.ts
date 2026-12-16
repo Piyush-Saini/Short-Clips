@@ -27,8 +27,8 @@ export type Episode = {
   turn: { lines: Line[] };
   proof: { pack: string; lines: Line[] }; // pack = product (by name) Rahul shows the doctor; the viewer sees only its FRONT
   prescription: { lines: Line[]; rxHeader: string; rxProduct: string };
-  closing: { texts: string[]; highlight: string[]; myths: string[]; stat: { value: number; suffix: string; text: string } };
+  closing: { texts: string[]; highlight: string[]; myths: string[] };
   products: Pack[];
   competitor: { company: string; brands: Pack[] };
-  endCard: { recap: string[]; cta: string };
+  endCard: { recap: string[] };
 };

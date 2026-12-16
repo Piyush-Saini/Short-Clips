@@ -8,10 +8,12 @@ import { Magnifier } from "./Labels";
 export type EndCardProps = {
   t: number; start: number; logoAt: number; titleAt: number; recapAt: number; ctaAt: number;
   title: string; subtitle: string; chips: string[]; cta: string; arrows?: boolean; logo: string; divisionLogo?: string;
+  /** shift logo + title + subtitle + chips down (px), e.g. to centre the block when there is no CTA */
+  dy?: number;
 };
 
 /** Generic end card: logo, red title stamp, subtitle, chip row (with or without arrows), CTA line. */
-export const EndCardBase: React.FC<EndCardProps> = ({ t, start, logoAt, titleAt, recapAt, ctaAt, title, subtitle, chips, cta, arrows = true, logo: logoPath, divisionLogo }) => {
+export const EndCardBase: React.FC<EndCardProps> = ({ t, start, logoAt, titleAt, recapAt, ctaAt, title, subtitle, chips, cta, arrows = true, logo: logoPath, divisionLogo, dy = 0 }) => {
   const { has } = useEpisode();
   const fade = easeOut(prog(t, start, start + 0.35));
   const logo = backOut(prog(t, logoAt, logoAt + 0.45), 1.5);
@@ -24,17 +26,17 @@ export const EndCardBase: React.FC<EndCardProps> = ({ t, start, logoAt, titleAt,
         <circle cx={80} cy={1500} r={300} fill={C.primary} opacity={0.06} />
       </svg>
       {has(logoPath) && (
-        <div style={{ position: "absolute", left: 0, right: 0, top: 230, display: "flex", justifyContent: "center", transform: `scale(${logo})` }}>
+        <div style={{ position: "absolute", left: 0, right: 0, top: 230 + dy, display: "flex", justifyContent: "center", transform: `scale(${logo})` }}>
           <Img src={staticFile(logoPath)} style={{ width: 470 }} />
         </div>
       )}
-      <div style={{ position: "absolute", left: 0, right: 0, top: 590, textAlign: "center", transform: `scale(${titleK}) rotate(-3deg)` }}>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 590 + dy, textAlign: "center", transform: `scale(${titleK}) rotate(-3deg)` }}>
         <span style={{ display: "inline-flex", alignItems: "center", gap: 18, fontFamily: FONT, fontWeight: 800, fontSize: 104, color: C.white, background: C.red, padding: "4px 36px 0", borderRadius: 20, letterSpacing: 3 }}>
           {title}
         </span>
       </div>
-      {subtitle && <div style={{ position: "absolute", left: 0, right: 0, top: 760, textAlign: "center", fontFamily: FONT, fontWeight: W.heading, fontSize: 64, color: C.ink, opacity: titleK }}>{subtitle}</div>}
-      <div style={{ position: "absolute", left: 50, right: 50, top: subtitle ? 900 : 790, display: "flex", flexWrap: "wrap", justifyContent: "center", alignItems: "center", rowGap: 22, columnGap: 10 }}>
+      {subtitle && <div style={{ position: "absolute", left: 0, right: 0, top: 760 + dy, textAlign: "center", fontFamily: FONT, fontWeight: W.heading, fontSize: 64, color: C.ink, opacity: titleK }}>{subtitle}</div>}
+      <div style={{ position: "absolute", left: 50, right: 50, top: (subtitle ? 900 : 790) + dy, display: "flex", flexWrap: "wrap", justifyContent: "center", alignItems: "center", rowGap: 22, columnGap: 10 }}>
         {chips.map((r, i) => {
           const a = backOut(prog(t, recapAt + i * 0.16, recapAt + i * 0.16 + 0.3), 2);
           return (
@@ -63,12 +65,12 @@ export const EndCardBase: React.FC<EndCardProps> = ({ t, start, logoAt, titleAt,
   );
 };
 
-/** The Myth Buster end card (times from T.s12, text from the episode). */
+/** The Myth Buster end card (times from T.s12, text from the episode): logo, MYTH BUSTER title centred on screen, step recap. */
 export const EndCard: React.FC<{ t: number }> = ({ t }) => {
   const { ep, T } = useEpisode();
   const s = T.s12;
   return (
-    <EndCardBase t={t} start={s.start} logoAt={s.logo} titleAt={s.title} recapAt={s.recap} ctaAt={s.cta}
-      title={ep.seriesTitle} subtitle={ep.videoTitle} chips={ep.endCard.recap} cta={ep.endCard.cta} logo={ep.logo} divisionLogo={ep.divisionLogo} />
+    <EndCardBase t={t} start={s.start} logoAt={s.logo} titleAt={s.title} recapAt={s.recap} ctaAt={1e9} dy={300}
+      title={ep.seriesTitle} subtitle={ep.videoTitle} chips={ep.endCard.recap} cta="" logo={ep.logo} />
   );
 };
