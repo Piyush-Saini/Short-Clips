@@ -74,5 +74,5 @@ Regional text needs fonts: **Noto Sans Tamil, Telugu, Malayalam, Kannada and Ben
 
 ## Status at handoff
 - Done: the source video and this note are saved; the video has been identified (details above).
-- Next, step 1: transcribe the Hindi VO and extract every on-screen line with timestamps. Then write the 5 translated VO scripts and on-screen text tables, with kept-English words marked, for the user to review.
+- Done: Hindi transcribed; 5 VO scripts + on-screen text written in SCRIPTS.md (awaiting native review + user VOs).
 - Do **not** build the videos until the user sends the 5 VOs. In the meantime, the rebuilt Hindi base film and the font checks can be prepared.
