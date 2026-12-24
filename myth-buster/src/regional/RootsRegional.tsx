@@ -5,7 +5,7 @@
 // All element times below are in the ORIGINAL (Hindi) clock; the current frame is mapped back to it, so every
 // animation stays locked to the re-timed picture.
 import React from "react";
-import { AbsoluteFill, Audio, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { loadFont as loadPoppins } from "@remotion/google-fonts/Poppins";
 import { loadFont as loadTamil } from "@remotion/google-fonts/NotoSansTamil";
 import { loadFont as loadTelugu } from "@remotion/google-fonts/NotoSansTelugu";
@@ -187,7 +187,7 @@ const Bubble: React.FC<Ctx & {
 
 // full-frame card (replaces a text-only scene) with slow drifting circles; the corner chip and the footer of the
 // original stay visible because the base video is drawn again on top, clipped to those two areas
-const CardBg: React.FC<{ h: number; a: number; b: number; bg: string; dot: string; seed: number; src: string; startFrame: number }> = ({ h, a, b, bg, dot, seed, src }) => {
+const CardBg: React.FC<{ h: number; a: number; b: number; bg: string; dot: string; seed: number; src: string; startFrame: number; ownFooter?: string }> = ({ h, a, b, bg, dot, seed, src, ownFooter }) => {
   const o = Math.min(ramp(h, a, a + 0.22), 1 - ramp(h, b - 0.12, b));
   if (o <= 0) return null;
   const dots = Array.from({ length: 9 }, (_, i) => {
@@ -200,12 +200,18 @@ const CardBg: React.FC<{ h: number; a: number; b: number; bg: string; dot: strin
       <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
         {dots.map((d, i) => <circle key={i} cx={d.x + d.vx * (h - a)} cy={d.y + d.vy * (h - a)} r={d.rad} fill={dot} />)}
       </svg>
-      <AbsoluteFill style={{ clipPath: "polygon(0 0, 400px 0, 400px 120px, 0 120px)" }}>
+      {ownFooter ? (
+        <div style={{ position: "absolute", left: 0, right: 0, top: 1862, display: "flex", justifyContent: "center" }}>
+          <div style={{ fontFamily: ownFooter, fontWeight: 600, fontSize: 22, color: "rgba(255,255,255,0.85)", background: "rgba(0,0,0,0.14)", borderRadius: 14, padding: "6px 18px" }}>For internal training only</div>
+        </div>
+      ) : (<>
+      <AbsoluteFill style={{ clipPath: "inset(26px 702px 1818px 28px round 36px)" }}>
         <OffthreadVideo src={src} muted />
       </AbsoluteFill>
-      <AbsoluteFill style={{ clipPath: "polygon(260px 1830px, 820px 1830px, 820px 1910px, 260px 1910px)" }}>
+      <AbsoluteFill style={{ clipPath: "inset(1853px 343px 9px 343px round 28px)" }}>
         <OffthreadVideo src={src} muted />
       </AbsoluteFill>
+      </>)}
     </AbsoluteFill>
   );
 };
@@ -312,9 +318,24 @@ export const RootsRegional: React.FC<RegionalProps> = ({ anchors }) => {
       <CenterText h={h} font={font} text={S.t13} a={63.85} b={72.97} top={720} size={S.size.end} color="#0e6d71" dur={1.0} />
       <CenterText h={h} font={font} text={S.t14} a={69.25} b={72.97} top={1060} size={S.size.end} color={GREEN} dur={0.9} />
 
+      {/* S9: end card with the Roots Mankind logo (replaces the original tooth icon + wordmark) */}
+      <CardBg h={h} a={72.72} b={999} bg="radial-gradient(circle at 50% 42%, #1b8c8e 0%, #0e6d71 55%, #0a5a5e 100%)" dot="rgba(255,255,255,0.06)" seed={5} src={base} startFrame={0} ownFooter={font} />
+      {h > 72.8 && (
+        <>
+          <div style={{ position: "absolute", left: 0, right: 0, top: 640, display: "flex", justifyContent: "center", opacity: ramp(h, 72.9, 73.05), transform: `scale(${pop(h, 72.9, 0.35)})` }}>
+            <div style={{ background: "#ffffff", borderRadius: 40, padding: "46px 56px", boxShadow: "0 18px 50px rgba(0,0,0,0.28)" }}>
+              <Img src={staticFile("regional/roots-mankind-logo.png")} style={{ width: 760, display: "block" }} />
+            </div>
+          </div>
+          <div style={{ position: "absolute", left: 0, right: 0, top: 1090, textAlign: "center", fontFamily: font, fontWeight: 500, fontSize: 46, lineHeight: 1.4, color: "rgba(255,255,255,0.92)", opacity: ramp(h, 73.9, 74.3) }}>
+            Rooted in Science.<br />Dedicated to Dentistry.
+          </div>
+        </>
+      )}
+
       {/* sound */}
       <Audio src={staticFile(anchors.vo)} volume={1} />
-      <Audio src={staticFile(`regional/music-${anchors.lang}.mp3`)} volume={(f) => 0.13 * interpolate(f, [0, 20, total - 45, total], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })} />
+      <Audio src={staticFile(`regional/music-${anchors.lang}.mp3`)} volume={(f) => 0.065 * interpolate(f, [0, 20, total - 45, total], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })} />
       {SFX.map((s, i) => (
         <Sequence key={i} from={Math.max(0, Math.round(toT(s.at) * FPS))} durationInFrames={45}>
           <Audio src={staticFile(`regional/sfx/${s.f}.wav`)} volume={s.v} />
