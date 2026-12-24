@@ -18,8 +18,12 @@ import { makeOj2Timings } from "./timings-ojoneta-part2";
 import { ojOptionalAssets } from "./assets";
 import { RootsRegional, FPS as RG_FPS, type Anchors } from "./regional/RootsRegional";
 import anchorsTa from "./regional/lang/anchors-ta.json";
+import anchorsTe from "./regional/lang/anchors-te.json";
+import anchorsMl from "./regional/lang/anchors-ml.json";
+import anchorsKn from "./regional/lang/anchors-kn.json";
+import anchorsBn from "./regional/lang/anchors-bn.json";
 
-const REGIONAL: Anchors[] = [anchorsTa as Anchors];
+const REGIONAL: Anchors[] = [anchorsTa, anchorsTe, anchorsMl, anchorsKn, anchorsBn] as Anchors[];
 const LANG_NAME: Record<string, string> = { ta: "Tamil", te: "Telugu", ml: "Malayalam", kn: "Kannada", bn: "Bengali" };
 
 // OJONETA parts: length = measured voice-over + 4 s hold
