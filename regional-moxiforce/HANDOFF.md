@@ -76,3 +76,15 @@ Regional text needs fonts: **Noto Sans Tamil, Telugu, Malayalam, Kannada and Ben
 - Done: the source video and this note are saved; the video has been identified (details above).
 - Done: Hindi transcribed; 5 VO scripts + on-screen text written in SCRIPTS.md (awaiting native review + user VOs).
 - Do **not** build the videos until the user sends the 5 VOs. In the meantime, the rebuilt Hindi base film and the font checks can be prepared.
+
+## Build status (Tamil done, awaiting approval)
+- Composition `RootsSameTrainingTamil` in `myth-buster/` (`src/regional/RootsRegional.tsx`, strings in `src/regional/strings.ts`,
+  anchors in `src/regional/lang/anchors-ta.json`). The base picture is the Hindi film re-timed per frame by
+  `python3 tools/regional-retime.py ta` (writes `public/regional/base-ta.mp4`, git-ignored, regenerate before rendering).
+- Overlays re-draw every Hindi line in the regional language at the original position/timing (times in the Hindi clock).
+- Audio: `public/regional/vo-<lang>.mp3` (all 5 approved VOs are stored), music `music-<lang>.mp3` from
+  `music/roots-same-training-theme.ts` (render with --fit to the film length), synthesized SFX in `public/regional/sfx/`.
+- Final: `out/roots-same-training-tamil.mp4`, loudness-normalised to -16 LUFS after render
+  (`ffmpeg -i in -c:v copy -af loudnorm=I=-16:TP=-1.5:LRA=11 -c:a aac -b:a 192k out`).
+- For another language: transcribe its VO (tools-transcribe chunked), write anchors-<lang>.json (Hindi sentence starts →
+  that VO's sentence starts, length = VO end + ~1 s), add strings + sizes, retime, render music, add to REGIONAL in Root.tsx.

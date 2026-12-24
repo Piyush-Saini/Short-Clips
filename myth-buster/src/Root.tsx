@@ -16,6 +16,11 @@ import { OJ_FPS } from "./timings-ojoneta-common";
 import { makeOj1Timings } from "./timings-ojoneta-part1";
 import { makeOj2Timings } from "./timings-ojoneta-part2";
 import { ojOptionalAssets } from "./assets";
+import { RootsRegional, FPS as RG_FPS, type Anchors } from "./regional/RootsRegional";
+import anchorsTa from "./regional/lang/anchors-ta.json";
+
+const REGIONAL: Anchors[] = [anchorsTa as Anchors];
+const LANG_NAME: Record<string, string> = { ta: "Tamil", te: "Telugu", ml: "Malayalam", kn: "Kannada", bn: "Bengali" };
 
 // OJONETA parts: length = measured voice-over + 4 s hold
 const oj1Metadata: CalculateMetadataFunction<Oj1Props> = async ({ props }) => {
@@ -43,6 +48,11 @@ const EPISODES: Episode[] = [manufacturerMyth as Episode];
 
 export const Root: React.FC = () => (
   <>
+    {/* Roots Mankind "Same Training" (Moxiforce-CV): regional-language versions */}
+    {REGIONAL.map((a) => (
+      <Composition key={a.lang} id={`RootsSameTraining${LANG_NAME[a.lang]}`} component={RootsRegional} width={1080} height={1920} fps={RG_FPS}
+        durationInFrames={Math.round(a.length * RG_FPS)} defaultProps={{ anchors: a }} />
+    ))}
     {EPISODES.map((ep) => (
       <React.Fragment key={ep.id}>
         <Composition
