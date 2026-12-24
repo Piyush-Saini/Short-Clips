@@ -335,7 +335,7 @@ export const RootsRegional: React.FC<RegionalProps> = ({ anchors }) => {
 
       {/* sound */}
       <Audio src={staticFile(anchors.vo)} volume={1} />
-      <Audio src={staticFile(`regional/music-${anchors.lang}.mp3`)} volume={(f) => 0.065 * interpolate(f, [0, 20, total - 45, total], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })} />
+      <Audio src={staticFile(`regional/music-${anchors.lang}.mp3`)} volume={(f) => 0.022 * interpolate(f, [0, 20, total - 45, total], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })} />
       {SFX.map((s, i) => (
         <Sequence key={i} from={Math.max(0, Math.round(toT(s.at) * FPS))} durationInFrames={45}>
           <Audio src={staticFile(`regional/sfx/${s.f}.wav`)} volume={s.v} />
