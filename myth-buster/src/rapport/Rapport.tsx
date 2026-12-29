@@ -84,7 +84,7 @@ export type Cue = { file: string; at: number; vol: number; dur?: number; fadeIn?
 export const sfxCues = (lang: Lang): Cue[] => {
   const T = TIMINGS[lang], s = T.scenes, b = T.beats;
   const sfx = (f: string) => `sfx/rapport/${f}.wav`;
-  return [
+  const cues: Cue[] = [
     // S1
     { file: sfx("fireworks-distant"), at: 0, vol: 0.12, dur: 2.4, fadeOut: 0.6 },
     { file: sfx("birds-morning"), at: 1.1, vol: 0.1, dur: s.s2 - 1.1 + 0.4, fadeIn: 0.6, fadeOut: 0.5 },
@@ -124,7 +124,10 @@ export const sfxCues = (lang: Lang): Cue[] => {
     { file: sfx("sparkle-chime"), at: b.s7.check, vol: 0.2 },
     { file: sfx("logo-chime"), at: b.s7.end + 0.15, vol: 0.28 },
   ];
+  // background sound under the two clinic visits (S2 MR 1, S4 MR 2) kept at 10 % so the dialogue stays clean
+  return cues.map((c) => ((c.at >= s.s2 - 0.2 && c.at < s.s3) || (c.at >= s.s4 - 0.2 && c.at < s.s5) ? { ...c, vol: c.vol * VISIT_SFX } : c));
 };
+export const VISIT_SFX = 0.1;
 export const MUSIC = "music/rapport-bg.mp3";
 export const MUSIC_VOL = 0.1;
 
