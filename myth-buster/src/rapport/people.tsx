@@ -13,7 +13,7 @@ export type Pose = {
   t: number; blink?: boolean; tilt?: number; turn?: number; lookX?: number; lookY?: number;
   mouth?: number; smile?: number; brow?: number;
   armL?: [number, number]; armR?: [number, number]; walk?: number; walkAmt?: number; lean?: number;
-  rim?: number; rimColor?: string; cheer?: number;
+  rim?: number; rimColor?: string; cheer?: number; lids?: number; // lids: 0 open … 1 eyes cast down
 };
 
 export const MR1: Look = {
@@ -240,6 +240,13 @@ export const Person: React.FC<{ look: Look; pose: Pose; x: number; y: number; s?
                 <circle cx={ex + lx - 2.5} cy={ey + ly - 2.5} r={2} fill="#ffffff" />
                 <path d={`M${ex - 13},${ey - 2} Q${ex},${ey - (female ? 13 : 11)} ${ex + 13},${ey - 2}`} stroke="#2a1d18" strokeWidth={female ? 3.6 : 3} fill="none" strokeLinecap="round" />
                 {female && <path d={`M${ex + sd * 10},${ey - 6} l${sd * 6},-4`} stroke="#2a1d18" strokeWidth={2.4} strokeLinecap="round" />}
+                {(P.lids ?? 0) > 0 && (() => {
+                  const ly2 = ey - 10 + (P.lids ?? 0) * 13;
+                  return <>
+                    <path d={`M${ex - 14},${ly2} Q${ex},${ly2 + 4} ${ex + 14},${ly2} L${ex + 14},${ey - 13} L${ex - 14},${ey - 13} Z`} fill={L.skin} />
+                    <path d={`M${ex - 13},${ly2} Q${ex},${ly2 + 4} ${ex + 13},${ly2}`} stroke="#2a1d18" strokeWidth={female ? 3.6 : 3} fill="none" strokeLinecap="round" />
+                  </>;
+                })()}
               </g>
             );
           })}

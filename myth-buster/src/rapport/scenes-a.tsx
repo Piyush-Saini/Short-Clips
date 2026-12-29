@@ -154,17 +154,28 @@ export const S4: React.FC<SceneProps> = ({ t, T, X, quiet }) => {
   const speakerSide = [0, 1, 2, 3, 4, 5].reduce((acc, i) => (t >= B[i][0] ? (i % 2 ? -1 : 1) : acc), 0);
   const camX = keys(t, [[a, 40], [a + 1.2, 0]]) + speakerSide * 26 * ramp(t, a + 0.5, a + 1.5);
   const z = keys(t, [[a - 0.4, 1.12], [end, 1.0]], Easing.out(Easing.quad)) + (1 - ramp(t, a - 0.4, a + 0.6)) * 0.18;
-  const lookUp = ramp(t, a + 0.1, a + 0.6);
-  const rim = ramp(t, a + 0.35, a + 1.2) * 0.95;
+  // she is busy writing when he walks in; the New Year wish makes her look up
+  const lookUp = ramp(t, b.confetti - 0.4, b.confetti + 0.1, Easing.out(Easing.quad));
+  const busy = 1 - lookUp;
+  const rim = ramp(t, b.confetti - 0.2, b.confetti + 0.6) * 0.95;
   const rack = ramp(t, a + 0.3, a + 1.2) * 5.5;
   const exchanges = [0, 1, 2, 3, 4, 5].filter((i) => t >= B[i][0]).length;
   const gesture = ramp(t, b.chair, b.chair + 0.4) * (1 - ramp(t, end - 0.1, end + 0.3));
-  // MR 2 talks with his hands
-  const mrArm: [number, number] = talkM ? [22 + Math.sin(t * 5) * 6, 72 + Math.sin(t * 3.2) * 12] : [10, 14];
-  const dArmR: [number, number] = gesture > 0 ? [mix(14, 62, gesture), mix(40, 18, gesture)] : talkD ? [16, 70 + Math.sin(t * 4) * 10] : [14, 96];
-  const dArmL: [number, number] = [12, 100 - lookUp * 20];
-  const dPose = { t, blink: blinkAt(t, 5), tilt: mix(7, -3, lookUp) + Math.sin(t * 0.9) * 1.2, turn: mix(0, 0.45, lookUp), lookX: mix(0, 1, lookUp), lookY: mix(1.2, -0.2, lookUp), mouth: flap(t, talkD), smile: mix(0.1, t > b.confetti ? 0.95 : 0.6, lookUp), brow: t > b.confetti && t < b.confetti + 1.5 ? 0.8 : 0.2, rim, armR: dArmR, armL: dArmL };
-  const mPose = { t: t + 1.3, blink: blinkAt(t, 2), tilt: -2 + Math.sin(t * 0.8) * 1.5, turn: -0.45, lookX: -1, mouth: flap(t, talkM), smile: 0.8, rim: rim * 0.6, armR: mrArm, armL: [8, 10] as [number, number] };
+  // product pitch on his "dental portfolio updates" line: tablet up, cards float over to her
+  const pitchA = B[4][0];
+  const pitch = ramp(t, pitchA - 0.3, pitchA + 0.2);
+  const interest = ramp(t, pitchA + 0.5, pitchA + 1.0) * (1 - gesture);
+  // MR 2 talks with his hands, then holds up the tablet for the pitch
+  const mrArm: [number, number] = pitch > 0 ? [mix(talkM ? 22 : 10, 14, pitch), mix(talkM ? 72 : 14, 100, pitch)] : talkM ? [22 + Math.sin(t * 5) * 6, 72 + Math.sin(t * 3.2) * 12] : [10, 14];
+  const mrArmL: [number, number] = pitch > 0 && talkM ? [16 + Math.sin(t * 4.4) * 6, 60 + Math.sin(t * 3) * 10] : [8, 10];
+  const writeArm: [number, number] = [16 + Math.sin(t * 9) * 3, 104 + Math.sin(t * 13) * 7];
+  const dArmR: [number, number] = gesture > 0 ? [mix(14, 62, gesture), mix(40, 18, gesture)] : busy > 0.5 ? writeArm : talkD ? [16, 70 + Math.sin(t * 4) * 10] : [14, 96];
+  const dArmL: [number, number] = [12, mix(112, 80, lookUp)];
+  const nod = interest * Math.max(0, Math.sin((t - pitchA) * 5.5)) * 3;
+  const dPose = { t, blink: blinkAt(t, 5), tilt: mix(13, -3, lookUp) + Math.sin(t * 0.9) * 1.2 + busy * Math.sin(t * 2.6) * 1.5 + nod, turn: mix(0.05, 0.45, lookUp), lookX: mix(0, 1, lookUp), lookY: mix(1.8, -0.2, lookUp) + interest * 0.7, lids: busy * 0.75 + interest * 0.3, mouth: flap(t, talkD),
+    smile: mix(0.05, t > b.confetti ? 0.95 : 0.6, lookUp), brow: t > b.confetti && t < b.confetti + 1.5 ? 0.8 : busy > 0.5 ? -0.1 : 0.2, rim, armR: dArmR, armL: dArmL, lean: interest * 4 };
+  const mPose = { t: t + 1.3, blink: blinkAt(t, 2), tilt: -2 + Math.sin(t * 0.8) * 1.5, turn: -0.45, lookX: -1, mouth: flap(t, talkM), smile: 0.8, rim: rim * 0.6, armR: mrArm, armL: mrArmL };
+  const mrLook = pitch > 0 ? MR2_TAB : MR2;
   const hD = handPos(1, dArmR);
   return (
     <AbsoluteFill style={{ background: "#e9cfa8" }}>
@@ -178,7 +189,7 @@ export const S4: React.FC<SceneProps> = ({ t, T, X, quiet }) => {
             <Svg><Person look={DOC2} pose={dPose} x={D2.x} y={D2.y} s={D2.s} hideLegs /></Svg>
           </Layer>
           <Layer depth={0.95}>
-            <Svg><Person look={MR2} pose={mPose} x={M2.x} y={M2.y} s={M2.s} /></Svg>
+            <Svg><Person look={mrLook} pose={mPose} x={M2.x} y={M2.y} s={M2.s} /></Svg>
           </Layer>
           {/* golden rapport thread between them */}
           <Layer depth={0.92}><RapportThread t={t} a={b.confetti + 0.3} strength={0.35 + exchanges * 0.11} x1={D2.x + 40} y1={1180} x2={M2.x - 60} y2={1240} /></Layer>
@@ -198,6 +209,7 @@ export const S4: React.FC<SceneProps> = ({ t, T, X, quiet }) => {
         return <Bubble key={i} t={t} a={B[i][0]} typeEnd={B[i][1]} b={B[i][2]} text={txt} who={mr ? X.who.mr2 : X.who.doc} tone="warm"
           x={mr ? 230 : 40} y={mr ? 360 : 400} w={mr ? 800 : 720} tail={{ x: mr ? 540 : 260, side: "bottom" }} size={44} out={0.18} />;
       })}
+        <PitchCards t={t} a={pitchA + 0.25} b={end + 0.5} from={{ x: M2.x - 120, y: 1330 }} />
       </>}
       {/* memories of earlier visits */}
       <Thought t={t} a={b.polaroids} b={end + 0.6} x={40} y={300} w={560} h={330} tailTo={[300, 760]}>
@@ -207,6 +219,29 @@ export const S4: React.FC<SceneProps> = ({ t, T, X, quiet }) => {
       {gesture > 0 && <Svg><circle cx={hD.x * D2.s + D2.x} cy={hD.y * D2.s + D2.y} r={0} /></Svg>}
     </AbsoluteFill>
   );
+};
+
+const MR2_TAB = { ...MR2, tablet: true };
+/** MR 2's products float out of his tablet and hang in front of the doctor (she is looking at them) */
+const PitchCards: React.FC<{ t: number; a: number; b: number; from: { x: number; y: number } }> = ({ t, a, b, from }) => {
+  if (t < a || t > b) return null;
+  const out = 1 - ramp(t, b - 0.35, b);
+  return <>{[0, 1].map((i) => {
+    const st = a + i * 0.4, k = spring01(t, st, 1.2, 7);
+    if (t < st) return null;
+    const tx = 250 + i * 120, ty = 1190 + i * 150;
+    const x = mix(from.x, tx, k), y = mix(from.y, ty, k) + Math.sin((t - st) * 1.8 + i) * 8;
+    const glow = 0.5 + 0.5 * Math.sin((t - st) * 2.4 + i * 1.5);
+    return (
+      <div key={i} style={{ position: "absolute", left: x, top: y, width: 380, height: 130, borderRadius: 24, opacity: out * Math.min(1, (t - st) * 5),
+        transform: `perspective(900px) rotateY(${mix(-50, 14, k)}deg) rotate(${[-4, 3][i]}deg) scale(${mix(0.3, 1, k)})`,
+        background: "linear-gradient(135deg, rgba(255,255,255,0.88), rgba(255,240,215,0.6))", border: "2px solid rgba(255,255,255,0.95)",
+        boxShadow: `0 16px 34px rgba(120,60,10,0.3), 0 0 ${18 + glow * 18}px rgba(255,200,110,${0.45 + glow * 0.3})`, fontFamily: FONT, padding: "20px 26px", boxSizing: "border-box", display: "flex", alignItems: "center", gap: 18 }}>
+        <div style={{ width: 54, height: 26, borderRadius: 13, flex: "none", background: i ? "linear-gradient(90deg,#2a7bbf 50%,#e7eef5 50%)" : "linear-gradient(90deg,#c0392b 50%,#f3d9d5 50%)" }} />
+        <div style={{ fontSize: 42, fontWeight: 800, color: "#3a2614", whiteSpace: "nowrap" }}>{i ? "Dentaforce DT" : "Moxiforce CV"}</div>
+      </div>
+    );
+  })}</>;
 };
 
 /** glowing thread of light that strengthens with every exchange */

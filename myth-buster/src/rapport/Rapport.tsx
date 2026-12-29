@@ -6,11 +6,10 @@ import { wipe } from "@remotion/transitions/wipe";
 import { slide } from "@remotion/transitions/slide";
 import { iris } from "@remotion/transitions/iris";
 import { fade } from "@remotion/transitions/fade";
-import { clockWipe } from "@remotion/transitions/clock-wipe";
 import type { TransitionPresentation } from "@remotion/transitions";
 import { ClockCtx, useG, Grain, Footer, ramp, type Segment, W, H } from "./kit";
 import { S1, S3, S4 } from "./scenes-a";
-import { S2, S5, S6, S7, EndFrame } from "./scenes-b";
+import { S2, S5, S6, EndFrame } from "./scenes-b";
 import { TIMINGS, END_HOLD, type Lang, type SceneKey } from "../timings-rapport";
 import episode from "../episodes/rapport-recognition.json";
 
@@ -24,23 +23,22 @@ const Pres: React.FC<{ pres: TransitionPresentation<any>; p: number; dir: "enter
   return <C presentationProgress={p} presentationDirection={dir} passedProps={pres.props} presentationDurationInFrames={15} onElementImage={() => undefined} onUnmount={() => undefined} bothEnteringAndExiting={false}>{children}</C>;
 };
 
-const ORDER: SceneKey[] = ["s1", "s2", "s3", "s4", "s5", "s6", "s7"];
+const ORDER: SceneKey[] = ["s1", "s2", "s3", "s4", "s5", "s6"];
 
 export const RapportRecognition: React.FC<RapportProps> = ({ lang, segments, audioSeconds, available = {} }) => {
   const T = TIMINGS[lang];
   const X = (episode as any)[lang];
   const sc = T.scenes;
-  const voEnd = audioSeconds ?? T.voEnd;
-  const endStart = T.beats.s7.end;
-  // transitions between scenes, centred on each VO cue (S3 does its own whip, S7 → end frame is a fade)
+  const voEnd = T.endAt;
+  const endStart = T.endAt;
+  // transitions between scenes, centred on each VO cue (S3 does its own whip, the lesson fades into the end frame)
   const edges: Record<string, Edge> = {
     s1s2: { pres: wipe({ direction: "from-right" }), dur: 0.5, at: sc.s2 },
     s2s3: { pres: slide({ direction: "from-right" }), dur: 0.35, at: sc.s3 },
     s3s4: { pres: iris({ width: W, height: H }), dur: 0.5, at: sc.s4 },
     s4s5: { pres: wipe({ direction: "from-left" }), dur: 0.5, at: sc.s5 },
     s5s6: { pres: fade(), dur: 0.6, at: sc.s6 },
-    s6s7: { pres: clockWipe({ width: W, height: H }), dur: 0.6, at: sc.s7 },
-    s7end: { pres: fade(), dur: 0.5, at: endStart },
+    s6end: { pres: fade(), dur: 0.5, at: endStart },
   };
   return (
     <ClockCtx.Provider value={{ segments }}>
@@ -53,9 +51,9 @@ export const RapportRecognition: React.FC<RapportProps> = ({ lang, segments, aud
 const Picture: React.FC<{ lang: Lang; edges: Record<string, Edge>; X: any }> = ({ lang, edges, X }) => {
   const t = useG();
   const T = TIMINGS[lang]; const sc = T.scenes;
-  const comps: Record<string, React.FC<any>> = { s1: S1, s2: S2, s3: S3, s4: S4, s5: S5, s6: S6, s7: S7, end: EndFrame };
+  const comps: Record<string, React.FC<any>> = { s1: S1, s2: S2, s3: S3, s4: S4, s5: S5, s6: S6, end: EndFrame };
   const keysAll = [...ORDER, "end"];
-  const starts: Record<string, number> = { ...sc, end: T.beats.s7.end };
+  const starts: Record<string, number> = { ...sc, end: T.endAt };
   const layers: React.ReactNode[] = [];
   keysAll.forEach((k, i) => {
     const next = keysAll[i + 1];
@@ -118,11 +116,10 @@ export const sfxCues = (lang: Lang): Cue[] => {
     // S5
     { file: sfx("whoosh-soft"), at: b.s5.slide, vol: 0.22 },
     // S6
-    { file: sfx("pad-ambient"), at: s.s6, vol: 0.1, dur: s.s7 - s.s6 + 0.5, fadeIn: 1, fadeOut: 0.8 },
+    { file: sfx("pad-ambient"), at: s.s6, vol: 0.1, dur: T.endAt - s.s6 + 0.5, fadeIn: 1, fadeOut: 0.8 },
     ...b.s6.l.map((at) => ({ file: sfx("ding-soft"), at, vol: 0.2 })),
-    // S7 + end frame
-    { file: sfx("sparkle-chime"), at: b.s7.check, vol: 0.2 },
-    { file: sfx("logo-chime"), at: b.s7.end + 0.15, vol: 0.28 },
+    // end frame
+    { file: sfx("logo-chime"), at: T.endAt + 0.15, vol: 0.28 },
   ];
   // background sound under the two clinic visits (S2 MR 1, S4 MR 2) kept at 10 % so the dialogue stays clean
   return cues.map((c) => ((c.at >= s.s2 - 0.2 && c.at < s.s3) || (c.at >= s.s4 - 0.2 && c.at < s.s5) ? { ...c, vol: c.vol * VISIT_SFX } : c));
@@ -142,7 +139,7 @@ const Sound: React.FC<{ lang: Lang; segments?: Segment[]; voEnd: number; availab
     const offset = acc; acc += b - a;
     const seqFrom = Math.round(offset * fps), segLen = Math.round((b - a) * fps);
     // voice-over
-    out.push(<Sequence key={`vo${si}`} from={seqFrom} durationInFrames={segLen}><Audio src={staticFile(X.audio)} startFrom={Math.round(a * fps)} /></Sequence>);
+    out.push(<Sequence key={`vo${si}`} from={seqFrom} durationInFrames={segLen}><Audio src={staticFile(X.audio)} startFrom={Math.round(a * fps)} volume={(f) => interpolate(a + f / fps, [voEnd - 0.12, voEnd], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })} /></Sequence>);
     // music (fade in 1 s, out 2 s, on the film clock)
     const total = durationInFrames / fps;
     out.push(
@@ -177,6 +174,6 @@ export const rapportMetadata: CalculateMetadataFunction<RapportProps> = async ({
   const files = Array.from(new Set(sfxCues(props.lang).map((c) => c.file)));
   const available: Record<string, boolean> = {};
   await Promise.all(files.map(async (f) => { try { const r = await fetch(staticFile(f), { method: "HEAD" }); available[f] = r.ok; } catch { available[f] = false; } }));
-  const len = props.segments ? props.segments.reduce((s, [a, b]) => s + b - a, 0) : audioSeconds + END_HOLD;
+  const len = props.segments ? props.segments.reduce((s, [a, b]) => s + b - a, 0) : TIMINGS[props.lang].endAt + END_HOLD;
   return { durationInFrames: Math.ceil(len * FPS), props: { ...props, audioSeconds, available } };
 };

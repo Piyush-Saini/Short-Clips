@@ -1,4 +1,4 @@
-// S2 MR 1's visit, S5 contrast, S6 lesson, S7 payoff, Roots Mankind end frame.
+// S2 MR 1's visit, S5 contrast, S6 lesson, Roots Mankind end frame.
 import React from "react";
 import { AbsoluteFill, Img, staticFile, interpolate } from "remotion";
 import {
@@ -160,7 +160,7 @@ const Icon: React.FC<{ kind: "hand" | "heart" | "chat"; t: number; a: number; y:
   );
 };
 export const S6: React.FC<SceneProps> = ({ t, T, X }) => {
-  const a = T.scenes.s6, e = T.scenes.s7, L = T.beats.s6.l;
+  const a = T.scenes.s6, e = T.endAt, L = T.beats.s6.l;
   const ys = [430, 860, 1290];
   const icons: ("hand" | "heart" | "chat")[] = ["hand", "chat", "heart"];
   const d = "M-60,300 C300,260 900,420 760,600 C640,760 140,640 240,860 C330,1060 940,960 850,1180 C770,1380 160,1280 260,1520 C330,1700 900,1640 1160,1760";
@@ -187,56 +187,6 @@ export const S6: React.FC<SceneProps> = ({ t, T, X }) => {
   );
 };
 
-// ── S7: the thread draws a handshake → tick, then the payoff line ─────
-const HANDSHAKE = [
-  "M20,300 L140,200 L172,238 L52,338 Z",
-  "M580,300 L460,200 L428,238 L548,338 Z",
-  "M160,214 C220,168 300,158 362,184 L424,214",
-  "M440,222 C392,182 322,176 270,200",
-  "M250,204 C260,250 280,270 302,262",
-  "M286,196 C298,244 316,262 338,255",
-  "M322,193 C335,238 352,254 370,247",
-  "M198,252 C238,266 270,260 292,240",
-  "M166,252 C222,304 332,322 426,252",
-];
-export const S7: React.FC<SceneProps> = ({ t, T, X }) => {
-  const a = T.scenes.s7, b = T.beats.s7;
-  const handDraw = ramp(t, b.hand, b.hand + 1.0);
-  const morph = ramp(t, b.check - 0.25, b.check + 0.2);
-  const checkDraw = ramp(t, b.check, b.check + 0.5);
-  return (
-    <AbsoluteFill>
-      <Camera cam={{ x: 0, y: 0, z: keys(t, [[a, 1.06], [b.end, 1.0]]) }} t={t} seed="s7" drift={0.5}>
-        <Layer depth={0.4}><WarmBg t={t} /></Layer>
-        <Layer depth={1}>
-          <Svg>
-            <defs><filter id="s7g" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="10" /></filter></defs>
-            <g transform={`translate(540 740) scale(${mix(1.25, 0.7, morph)}) translate(-300 -250)`} opacity={1 - morph}>
-              {HANDSHAKE.map((d, i) => (
-                <g key={i}>
-                  <path d={d} stroke="#ffbf4d" strokeWidth={22} fill="none" filter="url(#s7g)" opacity={0.75} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - handDraw} strokeLinecap="round" strokeLinejoin="round" />
-                  <path d={d} stroke="#c97a12" strokeWidth={12} fill="none" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - handDraw} strokeLinecap="round" strokeLinejoin="round" />
-                </g>
-              ))}
-            </g>
-            {morph > 0 && (
-              <g opacity={morph} transform={`translate(540 740) scale(${0.7 + 0.3 * spring01(t, b.check, 1.6, 6)})`}>
-                <circle r={190} fill="#fffaf0" style={{ filter: "drop-shadow(0 20px 40px rgba(160,90,20,0.3))" }} />
-                <circle r={190} fill="none" stroke="#ffbf4d" strokeWidth={14} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - checkDraw} transform="rotate(-90)" />
-                <path d="M-80,0 L-20,62 L92,-60" stroke="#2fae6a" strokeWidth={30} fill="none" strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - checkDraw} />
-              </g>
-            )}
-          </Svg>
-          <Sparkles t={t} a={b.check + 0.2} n={16} seed="s7sp" box={[240, 460, 840, 1020]} />
-          <Kinetic t={t} a={b.text} b={b.end + 0.6} text={`Build *${X.s7.a.split(" ")[1]}* →`} y={1080} size={86} per={0.14} color="#3b2a1c" glow="#d9820f" plate={false} shadow={false} />
-          <Kinetic t={t} a={b.text + 0.55} b={b.end + 0.6} text={`Build *${X.s7.b.split(" ")[1]}*`} y={1200} size={86} per={0.14} color="#3b2a1c" glow="#d9820f" plate={false} shadow={false} />
-        </Layer>
-      </Camera>
-      <Vignette o={0.25} color="120,60,10" />
-    </AbsoluteFill>
-  );
-};
-
 // ── Roots Mankind end frame: same treatment as the earlier Roots Mankind videos ──
 const pop = (h: number, a: number, dur = 0.28) => {
   const k = ramp(h, a, a + dur, (x) => x);
@@ -244,7 +194,7 @@ const pop = (h: number, a: number, dur = 0.28) => {
   return k < 0.55 ? interpolate(k, [0, 0.55], [0.6, 1.08]) : interpolate(k, [0.55, 1], [1.08, 1]);
 };
 export const EndFrame: React.FC<SceneProps> = ({ t, T }) => {
-  const a = T.beats.s7.end;
+  const a = T.endAt;
   const dots = Array.from({ length: 9 }, (_, i) => {
     const r = (k: number) => (Math.sin((5 + i * 7.3 + k) * 91.7) + 1) / 2;
     return { x: r(1) * 1080, y: 120 + r(2) * 1680, rad: 34 + r(3) * 70, vx: (r(4) - 0.5) * 14, vy: (r(5) - 0.5) * 14 };
