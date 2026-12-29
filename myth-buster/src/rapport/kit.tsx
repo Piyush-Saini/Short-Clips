@@ -242,7 +242,7 @@ export const Kinetic: React.FC<{ t: number; a: number; b?: number; text: string;
         const st = a + i * per, k = spring01(t, st, 1.6, 6), e = ramp(t, st, st + 0.35);
         const glowK = key ? ramp(t, st + 0.15, st + 0.5) : 0;
         return (
-          <span key={i} style={{ display: "inline-block", marginRight: size * (key ? 0.34 : 0.26), opacity: e, transform: `translateY(${(1 - k) * size * 0.7}px) scale(${1 + glowK * 0.08 * (1 + 0.15 * Math.sin(t * 4))})`, filter: e < 1 ? `blur(${(1 - e) * 10}px)` : undefined,
+          <span key={i} style={{ display: "inline-block", marginRight: size * 0.3, marginLeft: key ? size * 0.06 : 0, opacity: e, transform: `translateY(${(1 - k) * size * 0.7}px) scale(1)`, filter: e < 1 ? `blur(${(1 - e) * 10}px)` : undefined,
             color: key ? glow : color, textShadow: key ? `0 0 ${24 * glowK}px rgba(255,190,80,${0.9 * glowK}), 0 4px 18px rgba(0,0,0,0.35)` : shadow ? "0 4px 22px rgba(0,0,0,0.38)" : undefined }}>{clean}</span>
         );
       })}

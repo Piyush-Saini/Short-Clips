@@ -12,7 +12,7 @@ import { Sky, Skyline, Fireworks, Calendar, StreetFar, Road, StreetProps, Clinic
 import type { Timing } from "../timings-rapport";
 
 export type Txt = any;
-export type SceneProps = { t: number; T: Timing; X: Txt };
+export type SceneProps = { t: number; T: Timing; X: Txt; quiet?: boolean; lang?: string };
 
 /** CSS filter for directional (motion) blur along one axis */
 export const DirBlurDefs: React.FC<{ x: number; y: number; id: string }> = ({ x, y, id }) => (
@@ -146,7 +146,7 @@ export const S3: React.FC<SceneProps> = ({ t, T, X }) => {
 
 // ── S4: MR 2's visit, warm golden clinic ──────────────────────────────
 const D2 = { x: 300, y: 1905, s: 1.06 }, M2 = { x: 770, y: 2010, s: 1.08 };
-export const S4: React.FC<SceneProps> = ({ t, T, X }) => {
+export const S4: React.FC<SceneProps> = ({ t, T, X, quiet }) => {
   const b = T.beats.s4, a = T.scenes.s4, end = T.scenes.s5;
   const B = b.b;
   const talkM = [0, 2, 4].some((i) => typingNow(t, B[i][0] + 0.15, B[i][1]));
@@ -187,6 +187,7 @@ export const S4: React.FC<SceneProps> = ({ t, T, X }) => {
         </Camera>
         <LightLeak t={t} o={0.38 + 0.3 * Math.exp(-Math.max(0, t - b.confetti) * 1.5) * (t > b.confetti ? 1 : 0)} hue="gold" seed="s4lk" />
       </Grade>
+      {!quiet && <>
       <Confetti t={t} a={b.confetti} x={60} y={1500} n={90} seed="s4cfL" spread={0.5} />
       <Confetti t={t} a={b.confetti} x={1020} y={1500} n={90} seed="s4cfR" spread={0.5} />
       <Confetti t={t} a={b.confetti + 0.05} x={540} y={1100} n={70} seed="s4cfC" />
@@ -197,6 +198,7 @@ export const S4: React.FC<SceneProps> = ({ t, T, X }) => {
         return <Bubble key={i} t={t} a={B[i][0]} typeEnd={B[i][1]} b={B[i][2]} text={txt} who={mr ? X.who.mr2 : X.who.doc} tone="warm"
           x={mr ? 230 : 40} y={mr ? 360 : 400} w={mr ? 800 : 720} tail={{ x: mr ? 540 : 260, side: "bottom" }} size={44} out={0.18} />;
       })}
+      </>}
       {/* memories of earlier visits */}
       <Thought t={t} a={b.polaroids} b={end + 0.6} x={40} y={300} w={560} h={330} tailTo={[300, 760]}>
         <Polaroids t={t} a={b.polaroids} />

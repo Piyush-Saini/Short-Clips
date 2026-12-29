@@ -320,3 +320,97 @@ export const Cabin2Front: React.FC<{ t: number }> = ({ t }) => (
   </svg>
 );
 export { lerpC };
+
+// ── Cabin 1 (cool, MR 1's dentist) ───────────────────────────────────
+export const Cabin1Back: React.FC<{ t: number }> = ({ t }) => (
+  <svg width={1400} height={2100} style={{ position: "absolute", left: -160, top: -90 }}>
+    <defs>
+      <linearGradient id="c1wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#c3ccd6" /><stop offset="1" stopColor="#a4b0bd" /></linearGradient>
+      <linearGradient id="c1floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#8e98a4" /><stop offset="1" stopColor="#6c7581" /></linearGradient>
+      <linearGradient id="c1xr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#eaf4ff" /><stop offset="1" stopColor="#cfe1f2" /></linearGradient>
+    </defs>
+    <rect width={1400} height={2100} fill="url(#c1wall)" />
+    {/* ceiling panel light */}
+    <rect x={420} y={60} width={560} height={40} rx={6} fill="#eef5fb" opacity={0.9} />
+    <rect x={420} y={100} width={560} height={260} fill="url(#c1xr)" opacity={0.12} />
+    {/* window with closed blinds */}
+    <rect x={860} y={280} width={420} height={560} rx={6} fill="#dfe8f0" />
+    {Array.from({ length: 16 }, (_, i) => <rect key={i} x={866} y={290 + i * 34} width={408} height={24} rx={3} fill="#b9c5d1" />)}
+    <rect x={860} y={280} width={420} height={560} rx={6} fill="none" stroke="#8d99a6" strokeWidth={14} />
+    {/* X-ray viewer with a dental panoramic film */}
+    <rect x={180} y={440} width={460} height={300} rx={12} fill="#5e6b79" />
+    <rect x={200} y={460} width={420} height={260} rx={6} fill="url(#c1xr)" />
+    <rect x={220} y={490} width={380} height={200} rx={70} fill="#1d2633" />
+    {Array.from({ length: 12 }, (_, i) => <rect key={i} x={248 + i * 28} y={530} width={20} height={56} rx={8} fill="#dfe6ee" opacity={0.85} />)}
+    {Array.from({ length: 12 }, (_, i) => <rect key={"b" + i} x={248 + i * 28} y={600} width={20} height={52} rx={8} fill="#cfd8e2" opacity={0.75} />)}
+    <path d="M240,520 Q410,470 580,520" stroke="#8796a8" strokeWidth={4} fill="none" opacity={0.5} />
+    {/* certificate */}
+    <rect x={690} y={360} width={120} height={150} rx={4} fill="#6f7c8a" /><rect x={700} y={370} width={100} height={130} fill="#eef2f6" />
+    {/* floor + skirting */}
+    <rect x={0} y={1500} width={1400} height={600} fill="url(#c1floor)" />
+    {Array.from({ length: 8 }, (_, i) => <line key={i} x1={0} y1={1540 + i * 70} x2={1400} y2={1540 + i * 70} stroke="#5f6874" strokeWidth={2} opacity={0.35} />)}
+    <rect x={0} y={1490} width={1400} height={14} fill="#7d8894" />
+    {/* cold light pool */}
+    <ellipse cx={700} cy={1520} rx={520} ry={60} fill="#e8f1fa" opacity={0.18 + 0.03 * Math.sin(t * 9)} />
+  </svg>
+);
+export const WallClock: React.FC<{ x: number; y: number; r: number; minutes: number; glow?: number }> = ({ x, y, r, minutes, glow = 0 }) => {
+  const hA = (minutes / 720) * 360, mA = (minutes / 60) * 360;
+  return (
+    <svg width={1080} height={1920} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
+      {glow > 0 && <circle cx={x} cy={y} r={r + 24} fill="#dfefff" opacity={0.5 * glow} style={{ filter: "blur(14px)" }} />}
+      <circle cx={x} cy={y + 6} r={r} fill="rgba(0,0,0,0.18)" />
+      <circle cx={x} cy={y} r={r} fill="#f7f9fb" stroke="#4f5a66" strokeWidth={10} />
+      {Array.from({ length: 12 }, (_, i) => { const a = (i / 12) * Math.PI * 2; return <line key={i} x1={x + Math.sin(a) * r * 0.78} y1={y - Math.cos(a) * r * 0.78} x2={x + Math.sin(a) * r * 0.9} y2={y - Math.cos(a) * r * 0.9} stroke="#4f5a66" strokeWidth={i % 3 ? 3 : 6} />; })}
+      <line x1={x} y1={y} x2={x + Math.sin((hA * Math.PI) / 180) * r * 0.5} y2={y - Math.cos((hA * Math.PI) / 180) * r * 0.5} stroke="#2b333c" strokeWidth={9} strokeLinecap="round" />
+      <line x1={x} y1={y} x2={x + Math.sin((mA * Math.PI) / 180) * r * 0.75} y2={y - Math.cos((mA * Math.PI) / 180) * r * 0.75} stroke="#2b333c" strokeWidth={6} strokeLinecap="round" />
+      <circle cx={x} cy={y} r={7} fill="#c0392b" />
+    </svg>
+  );
+};
+export const Cabin1Mid: React.FC<{ t: number }> = () => (
+  <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+    <defs><linearGradient id="chair1" x1="0" x2="1"><stop offset="0" stopColor="#c9d4df" /><stop offset="1" stopColor="#8fa0b2" /></linearGradient></defs>
+    <g transform="translate(860 1200)">
+      <line x1={-150} y1={-560} x2={-150} y2={-140} stroke="#9aa6b3" strokeWidth={14} />
+      <path d="M-150,-560 L20,-600" stroke="#9aa6b3" strokeWidth={12} />
+      <ellipse cx={50} cy={-600} rx={66} ry={30} fill="#dfe6ee" />
+      <path d="M40,-160 C30,-260 -40,-330 -100,-330 L-140,-330 C-150,-250 -120,-170 -60,-140 Z" fill="url(#chair1)" />
+      <path d="M120,-90 L-180,-130 C-200,-110 -200,-80 -180,-70 L110,-40 Z" fill="url(#chair1)" />
+      <rect x={-60} y={-60} width={40} height={240} fill="#7f8c9a" />
+      <ellipse cx={-40} cy={190} rx={150} ry={26} fill="#7f8c9a" />
+    </g>
+  </svg>
+);
+export const Cabin1Desk: React.FC<{ t: number }> = () => (
+  <svg width={1400} height={1920} style={{ position: "absolute", left: -160, top: 0 }}>
+    <defs>
+      <linearGradient id="desk1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#8794a3" /><stop offset="1" stopColor="#5d6875" /></linearGradient>
+      <linearGradient id="desk1top" x1="0" x2="1"><stop offset="0" stopColor="#b5c0cc" /><stop offset="1" stopColor="#97a4b2" /></linearGradient>
+    </defs>
+    <path d="M160,1330 L840,1330 L880,1380 L120,1380 Z" fill="url(#desk1top)" />
+    <rect x={120} y={1378} width={760} height={600} fill="url(#desk1)" />
+    <rect x={120} y={1378} width={760} height={12} fill="#4a5461" opacity={0.6} />
+    <rect x={180} y={1440} width={300} height={140} rx={8} fill="none" stroke="#4d5764" strokeWidth={4} opacity={0.6} />
+    <rect x={520} y={1440} width={300} height={140} rx={8} fill="none" stroke="#4d5764" strokeWidth={4} opacity={0.6} />
+    {/* paper piles */}
+    {[[700, 0], [745, 1], [800, 2]].map(([x, i]) => (
+      <g key={i} transform={`translate(${x} 1332)`}>
+        {Array.from({ length: 7 + i }, (_, j) => <rect key={j} x={-70 + ((j * 7) % 9) - 4} y={-12 - j * 11} width={140} height={11} rx={2} fill={j % 3 === 0 ? "#f3f5f7" : j % 3 === 1 ? "#e3e8ee" : "#d6dde5"} stroke="#b9c3cd" strokeWidth={1} />)}
+      </g>
+    ))}
+    <rect x={640} y={1230} width={60} height={100} rx={6} fill="#d6dde5" transform="rotate(8 670 1280)" />
+    {/* monitor */}
+    <g transform="translate(300 1330)"><rect x={-14} y={-60} width={28} height={60} fill="#3a414b" /><rect x={-120} y={-250} width={240} height={190} rx={10} fill="#2a3038" /><rect x={-108} y={-238} width={216} height={166} rx={4} fill="#5d7c99" opacity={0.85} /></g>
+    {/* pen cup + notepad */}
+    <g transform="translate(470 1335)"><rect x={-24} y={-60} width={48} height={60} rx={6} fill="#56606c" /><line x1={-8} y1={-60} x2={-14} y2={-100} stroke="#1f5f8b" strokeWidth={6} /><line x1={6} y1={-60} x2={12} y2={-96} stroke="#2b333c" strokeWidth={6} /></g>
+    <path d="M520,1330 L760,1330 L740,1310 L540,1310 Z" fill="#f4f6f8" />
+  </svg>
+);
+export const Cabin1Front: React.FC<{ t: number }> = () => (
+  <svg width={1080} height={1920} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
+    <rect x={-60} y={1560} width={260} height={420} rx={12} fill="#4b5562" />
+    <rect x={-60} y={1540} width={260} height={30} rx={6} fill="#e9edf1" />
+    <rect x={-50} y={1500} width={240} height={40} rx={6} fill="#d5dce4" />
+  </svg>
+);
