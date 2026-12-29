@@ -1,0 +1,50 @@
+{
+  "id": "rapport-recognition",
+  "title": "Rapport Builds Recognition",
+  "hi": {
+    "audio": "audio/rapport-recognition-hi.wav",
+    "s1": { "line1": "Same day. Same products. *Two* *MRs.*", "line2": "Doctor *kise* yaad rakhega?" },
+    "s2": {
+      "stamp": "Agenda: Sirf Product Detailing",
+      "bubbles": ["Good morning, Doctor. Main Moxiforce CV aur Dentaforce DT discuss karna chahta tha.", "Okay, batao.", "Thank you, Doctor.", "Hmm."]
+    },
+    "s3": { "text": "Wahi din… *doosra* clinic." },
+    "s4": {
+      "bubbles": [
+        "Good morning, Doctor! Sabse pehle — aapko aur aapki family ko Happy New Year!",
+        "Oh! Thank you! Happy New Year to you too!",
+        "Ye saal aapke liye bahut saari khushiyan aur success laaye.",
+        "That's so thoughtful! Aap kaise ho?",
+        "Badhiya, Doctor! Dental portfolio ke kuch updates share karne the.",
+        "Of course! Aao, baitho. Good to see you again!"
+      ]
+    },
+    "s5": { "text": "Same purpose. *Different* *connection.*" },
+    "s6": { "lines": ["Har interaction = *Rapport* ka mauka", "Sirf message nahi — *Relationship* pe focus", "Mauka mile, toh *connect* karo"] },
+    "s7": { "a": "Build Rapport", "b": "Build Recognition" },
+    "who": { "mr1": "MR 1", "mr2": "MR 2", "doc": "Doctor" }
+  },
+  "en": {
+    "audio": "audio/rapport-recognition-en.wav",
+    "s1": { "line1": "Same day. Same products. *Two* *MRs.*", "line2": "Who will the doctor *remember?*" },
+    "s2": {
+      "stamp": "Agenda: Product detailing only",
+      "bubbles": ["Good morning, Doctor. I wanted to discuss Moxiforce CV and Dentaforce DT.", "Okay, go ahead.", "Thank you, Doctor.", "Hmm."]
+    },
+    "s3": { "text": "Same day… *another* clinic." },
+    "s4": {
+      "bubbles": [
+        "Good morning, Doctor! First of all — a very Happy New Year to you and your family!",
+        "Oh! Thank you! Happy New Year to you too!",
+        "Hope this year brings you lots of happiness and success.",
+        "That's so thoughtful! How have you been?",
+        "Doing well, Doctor! I wanted to share a few updates from our dental portfolio.",
+        "Of course! Come in. Good to see you again!"
+      ]
+    },
+    "s5": { "text": "Same purpose. *Different* *connection.*" },
+    "s6": { "lines": ["Every interaction = a chance to build *rapport*", "Don't just focus on the message — focus on the *relationship*", "When you get the chance, *connect*"] },
+    "s7": { "a": "Build Rapport", "b": "Build Recognition" },
+    "who": { "mr1": "MR 1", "mr2": "MR 2", "doc": "Doctor" }
+  }
+}

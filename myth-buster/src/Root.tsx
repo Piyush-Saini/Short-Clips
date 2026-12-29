@@ -17,6 +17,8 @@ import { makeOj1Timings } from "./timings-ojoneta-part1";
 import { makeOj2Timings } from "./timings-ojoneta-part2";
 import { ojOptionalAssets } from "./assets";
 import { RootsRegional, FPS as RG_FPS, type Anchors } from "./regional/RootsRegional";
+import { Cast as RapportCast } from "./rapport/Cast";
+import { RapportRecognition, rapportMetadata, FPS as RR_FPS, type RapportProps } from "./rapport/Rapport";
 import anchorsTa from "./regional/lang/anchors-ta.json";
 import anchorsTe from "./regional/lang/anchors-te.json";
 import anchorsMl from "./regional/lang/anchors-ml.json";
@@ -52,6 +54,10 @@ const EPISODES: Episode[] = [manufacturerMyth as Episode];
 
 export const Root: React.FC = () => (
   <>
+    <Composition id="RapportCast" component={RapportCast} durationInFrames={30} fps={30} width={1080} height={1920} />
+    <Composition id="RapportRecognitionHI" component={RapportRecognition} calculateMetadata={rapportMetadata} defaultProps={{ lang: "hi" } as RapportProps} durationInFrames={300} fps={RR_FPS} width={1080} height={1920} />
+    <Composition id="RapportRecognitionEN" component={RapportRecognition} calculateMetadata={rapportMetadata} defaultProps={{ lang: "en" } as RapportProps} durationInFrames={300} fps={RR_FPS} width={1080} height={1920} />
+    <Composition id="RapportStyleTest" component={RapportRecognition} calculateMetadata={rapportMetadata} defaultProps={{ lang: "hi", segments: [[0, 4.75], [19.5, 21.4], [22.6, 27.2]] } as RapportProps} durationInFrames={300} fps={RR_FPS} width={1080} height={1920} />
     {/* Roots Mankind "Same Training" (Moxiforce-CV): regional-language versions */}
     {REGIONAL.map((a) => (
       <Composition key={a.lang} id={`RootsSameTraining${LANG_NAME[a.lang]}`} component={RootsRegional} width={1080} height={1920} fps={RG_FPS}
